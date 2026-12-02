@@ -2,6 +2,12 @@ import type { PhotoKey } from './assets';
 export const company = {
   name: 'ABN Dela Fortress Ltd',
   country: 'Ghana',
+  email: 'abndelafortresltd@gmail.com',
+  phone: '+233242662442',
+  phoneDisplay: '+233 24 266 2442',
+  whatsapp: 'https://wa.me/233242662442',
+  postalAddress: 'P. O. Box NB 341, Nii Okaiman, Accra, Ghana',
+  addressCode: 'GA-427-7773',
   description:
     'Dependable construction, civil engineering and facility management in Ghana, supported by agriculture and general goods supply.',
   vision:

@@ -1,0 +1,14 @@
+---
+import { withBase } from '../utils/paths';
+import { company } from '../data/company';
+---
+
+<a class="wordmark" href={withBase('/')} aria-label={`${company.name} home`}>
+  <img
+    src={withBase('/brand/abn-dela-logo.png')}
+    alt={company.name}
+    width="306"
+    height="90"
+    decoding="async"
+  />
+</a>

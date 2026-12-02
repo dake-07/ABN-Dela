@@ -1,5 +1,6 @@
 ---
 import fontUrl from '../assets/fonts/archivo-400_700-normal.woff2?url';
+import { withBase } from '../utils/paths';
 import { company } from '../data/company';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -22,8 +23,7 @@ const fullTitle = `${title} | ${company.name}`;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#35105d" />
     <meta name="robots" content="noindex, nofollow" />
-    <!-- No brand favicon is supplied. This empty target avoids an implicit 404. -->
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href={withBase('/brand/favicon.png')} />
     <title>{fullTitle}</title>
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -49,6 +49,17 @@ const fullTitle = `${title} | ${company.name}`;
         '@type': 'Organization',
         name: company.name,
         description: company.description,
+        telephone: company.phone,
+        email: company.email,
+        address: {
+          '@type': 'PostalAddress',
+          postOfficeBoxNumber: 'NB 341',
+          addressLocality: 'Nii Okaiman, Accra',
+          addressCountry: 'GH',
+        },
+        ...(origin
+          ? { logo: new URL(withBase('/brand/abn-dela-logo.png'), origin).href }
+          : {}),
         ...(origin
           ? { url: new URL(import.meta.env.BASE_URL, origin).href }
           : {}),

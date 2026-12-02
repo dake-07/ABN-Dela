@@ -2,6 +2,7 @@
 import { withBase, routePath } from '../utils/paths';
 import { services } from '../data/company';
 import Button from './Button.astro';
+import Logo from './Logo.astro';
 const path = routePath(Astro.url.pathname);
 const current = (href: string) =>
   path === href ? ('page' as const) : undefined;
@@ -9,14 +10,7 @@ const current = (href: string) =>
 
 <header class="site-header">
   <div class="header-inner container">
-    <a
-      class="wordmark"
-      href={withBase('/')}
-      aria-label="ABN Dela Fortress Ltd home"
-    >
-      <strong>ABN DELA</strong>
-      <span>FORTRESS LTD</span>
-    </a>
+    <Logo />
     <button
       class="menu-toggle"
       type="button"

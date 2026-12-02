@@ -1,7 +1,7 @@
 ---
 import { withBase } from '../utils/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { services } from '../data/company';
+import { company, services } from '../data/company';
 ---
 
 <BaseLayout
@@ -21,6 +21,41 @@ import { services } from '../data/company';
   </section>
   <section class="section contact-section container">
     <aside>
+      <div class="contact-channels">
+        <h2>Get in touch.</h2>
+        <dl>
+          <div>
+            <dt>Email us</dt>
+            <dd>
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Call us</dt>
+            <dd>
+              <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
+              <a href={company.whatsapp}>
+                Start a conversation <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Postal address</dt>
+            <dd>
+              <address>{company.postalAddress}</address>
+            </dd>
+          </div>
+          <div>
+            <dt>Address code</dt>
+            <dd>{company.addressCode}</dd>
+          </div>
+        </dl>
+      </div>
       <h2>A useful first brief.</h2>
       <p>
         You don’t need to have every detail worked out. Tell us about the task,
@@ -33,19 +68,19 @@ import { services } from '../data/company';
         <li>Are there plans or specifications?</li>
       </ul>
       <div class="contact-notice">
-        <h3>Contact details are being confirmed.</h3>
+        <h3>Prepare first. Share when ready.</h3>
         <p>
-          Official email, phone and office details will be published once
-          confirmed. This form prepares an enquiry file for you; it does not
-          send anything to our team.
+          This form prepares an enquiry file for you. Share it with our team
+          through one of the contact channels above. Creating the file does not
+          send anything automatically.
         </p>
       </div>
     </aside>
     <div id="enquiry">
       <h2>Prepare your enquiry.</h2>
       <p class="form-intro">
-        Create a text file to keep and share once an official contact channel is
-        available. Fields marked * are required.
+        Create a text file to keep and share with our team. Fields marked * are
+        required.
       </p>
       <a
         class="text-link template-link"
@@ -129,10 +164,16 @@ import { services } from '../data/company';
           tabindex="-1"
         ></p>
       </form>
+      <p class="enquiry-delivery">
+        Send your completed brief to{' '}
+        <a href={`mailto:${company.email}`}>{company.email}</a>. Attach the
+        downloaded file in your email app.
+      </p>
     </div>
   </section>
 </BaseLayout>
 <script>
+  import { company } from '../data/company';
   const form = document.querySelector<HTMLFormElement>('#enquiry-form');
   const status = document.querySelector<HTMLElement>('#form-status');
   if (form && status) {
@@ -177,7 +218,7 @@ import { services } from '../data/company';
         'Requirements:',
         String(data.get('message')).trim(),
         '',
-        'Share this file only through a confirmed official company contact channel.',
+        `Send your completed brief to: ${company.email}`,
       ];
       try {
         const url = URL.createObjectURL(

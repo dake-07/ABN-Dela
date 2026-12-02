@@ -2,8 +2,22 @@
 
 Verified on 2 December 2026 against the production build. A GitHub Actions
 deployment workflow is configured for `dake-07/ABN-Dela`; the site retains its
-noindex preview status while official contact details and approved assets remain
-pending.
+noindex preview status while verified project content and remaining launch assets
+are prepared.
+
+## Letterhead update
+
+The supplied PDF provides the logo, phone/WhatsApp, postal address and address
+code. The user separately confirmed the exact email spelling. The shared header
+and footer now use the extracted logo; the favicon uses its shield. Contact and
+the footer expose the confirmed contact channels, and enquiry files include the
+recipient address. Social profiles remain unpublished at the user's request.
+
+The updated project-path build passes type checking and all 474 local artifact
+references. Targeted contact checks at 320, 390, 768, 901, 1024 and 1440px confirm
+loaded logos, no overflow, usable header sizing, the exact mailto recipient and
+absence of Instagram/Facebook/TikTok links. Final captures and width evidence are
+in `.qa/contact-refresh/`; the complete browser run is in `.qa/letterhead-update/`.
 
 ## GitHub Pages compatibility
 
@@ -72,16 +86,17 @@ Scroll FPS and exhaustive per-target hover measurements were not collected.
 
 ## Launch dependencies
 
-The remaining audit warnings are exactly the absent production canonical URLs,
-Open Graph image and sitemap. A real domain and approved artwork are needed to
-finish those. The favicon target is deliberately empty while the company logo is
-pending. `robots.txt` and page metadata exclude this development site from indexing.
+Pages now supplies production canonical URLs. Approved artwork and a sitemap
+remain launch work. The supplied letterhead logo and shield favicon are in use.
+`robots.txt` and page metadata exclude this development site from indexing.
 
 The project has no invented project records, company photographs, official
 contacts, client logos, certifications, testimonials, company history or leadership
 profiles. All stock photography is marked illustrative and credited.
 
-Official contact details are still pending, as confirmed by the user. The enquiry
+The supplied letterhead now provides phone/WhatsApp, postal address and address
+code. The user confirmed the email spelling; social profiles are on hold at the
+user's request pending owner confirmation. The enquiry
 form prepares a local file and does not deliver a message. Real delivery requires
 a configured destination/backend, server-side validation, spam protection, and
 verified success/error handling. Only show a sent confirmation after a real

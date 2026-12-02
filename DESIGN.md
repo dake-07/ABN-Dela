@@ -103,7 +103,10 @@ pending, rather than implying that the local form delivers a message.
 Stock photographs are licensed, locally stored and explicitly illustrative.
 They are never ABN Dela projects, people or equipment. Sources are centralized in
 `src/data/assets.ts` and listed on `/credits`. Replace with approved photography.
-Use a temporary text identity rather than an invented shield.
+The initial temporary text identity has been replaced by the supplied letterhead
+logo, cropped faithfully from the PDF. Phone/WhatsApp, postal address and address
+code also come from that letterhead; the user confirmed the exact email spelling.
+Instagram, Facebook and TikTok remain unpublished pending owner confirmation.
 
 Until real contact channels and a backend are provided, the contact page prepares
 a downloadable enquiry file. It explicitly says nothing is sent, stores nothing,

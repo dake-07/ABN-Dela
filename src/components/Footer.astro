@@ -1,27 +1,23 @@
 ---
 import { withBase } from '../utils/paths';
 import { company, primaryServices, supportingServices } from '../data/company';
+import Logo from './Logo.astro';
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-intro">
-      <a
-        class="wordmark"
-        href={withBase('/')}
-        aria-label="ABN Dela Fortress Ltd home"
-      >
-        <strong>ABN DELA</strong>
-        <span>FORTRESS LTD</span>
-      </a>
+      <Logo />
       <p>
         A Ghanaian company.
         <br /> A practical approach to better places.
       </p>
-      <p class="fine-print">
-        Temporary text identity.
-        <br /> Approved company logo pending.
-      </p>
+      <address class="footer-contact">
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+        <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
+        <a href={company.whatsapp}>WhatsApp</a>
+        <span>{company.postalAddress}</span>
+      </address>
     </div>
     <div>
       <h2>Our services</h2>

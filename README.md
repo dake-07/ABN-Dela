@@ -76,18 +76,27 @@ TypeScript 5.9 matches the Astro checker's supported versions.
 
 The four photographs are real, licensed Unsplash stock and explicitly identified
 as illustrative, including a Ghanaian architecture photograph on About. They do not represent company projects, staff or equipment. The
-text identity is temporary; no shield or replacement company logo was invented.
+company logo is cropped directly from the client-supplied letterhead in `m.pdf`.
+`public/brand/` contains that raster lockup and a favicon cropped from its shield.
+The source artwork is retained without redrawing; a vector original would improve
+sharpness on high-density displays.
 
 ## Enquiries: current behaviour and integration
 
-Official contact details remain pending, confirmed by the user during this task.
+The supplied letterhead provides the official phone/WhatsApp number, postal
+address, address code and company logo. These are held centrally in
+`src/data/company.ts` and shown on Contact and in the footer. The user confirmed
+`abndelafortresltd@gmail.com` as the exact email spelling. Instagram, Facebook and
+TikTok links are deliberately unpublished at the user's request while the owner
+confirms the profiles.
 The form **does not send a message**. It validates name, email, service and message,
 then creates an actual text download with the entered details. The confirmation
-explicitly says nothing was sent. No data is stored or transmitted. Without
-JavaScript, a blank enquiry template and normal navigation remain available.
+explicitly says nothing was sent. No data is stored or transmitted. The visitor
+can share the file through the published contact channels. Without JavaScript,
+a blank enquiry template and normal navigation remain available.
 
-To enable delivery, first provide the official recipient and select the delivery
-backend/provider. Replace the local download handler with that integration. It
+To enable automatic delivery, select a delivery backend/provider for the confirmed
+company recipient. Replace the local download handler with that integration. It
 must validate on the server, apply appropriate spam/rate controls, keep credentials
 server-side, handle provider errors and announce success only after acceptance.
 Add a suitable privacy notice when submission starts processing personal data.
@@ -156,12 +165,14 @@ delivery service when official contact details are confirmed.
 
 ## Before public launch
 
-1. Supply the approved transparent/vector logo and official colour specification,
-   if available. Replace the temporary text identity and empty favicon target.
+1. Supply the original transparent/vector logo and official colour specification,
+   if available. The supplied letterhead logo and shield favicon are now in use.
 2. Supply approved company photographs and verified project names, locations,
    service, descriptions, status and images. Never treat stock as project evidence.
-3. Confirm the public office/postal address and CPS code; supply official email,
-   telephone, WhatsApp, career email and social URLs where applicable.
+3. Confirm social profile URLs with the owner before adding them; supply career
+   email where applicable. Email, phone/WhatsApp, postal address and
+   address code are published. The postal address is not presented as a visitor
+   office location.
 4. Supply approved Chairman/CEO biographies and portraits if leadership is to be
    shown. Those incomplete profiles are omitted.
 5. Supply evidence/approval for any certifications, registrations, affiliations,
