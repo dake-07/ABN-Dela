@@ -1,0 +1,24 @@
+/* Proposed web values from the brief; replace with approved brand specifications. */
+:root {
+  --color-purple: #35105d;
+  --color-ink: #17172b;
+  --color-teal: #28b7b3;
+  --color-background: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-muted: #687078;
+  --color-border: #dedee4;
+
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --text-display: clamp(3rem, 6.55vw, 6.4rem);
+  --text-heading: clamp(2rem, 3.3vw, 3.2rem);
+  --text-body: clamp(1rem, 0.96rem + 0.15vw, 1.125rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+  --content-width: 88rem;
+  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+}

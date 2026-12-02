@@ -1,0 +1,92 @@
+# Verification and launch status
+
+Verified on 2 December 2026 against the production build. A GitHub Actions
+deployment workflow is configured for `dake-07/ABN-Dela`; the site retains its
+noindex preview status while official contact details and approved assets remain
+pending.
+
+## GitHub Pages compatibility
+
+- Root and `/ABN-Dela/` builds pass the strict type checker and static build.
+- Each artifact passes checks for all 437 local HTML/CSS resource and link
+  references across 12 generated pages.
+- The project-path browser run covers all 12 routes at 390, 768 and 1440px,
+  plus keyboard navigation, service selection, menus, the downloaded enquiry
+  brief, reduced motion and the no-JavaScript fallback. Evidence is kept locally
+  in `.qa/github-pages/`.
+- Targeted checks confirm repository-prefixed canonical URLs, active navigation,
+  loaded Archivo fonts and successful resource requests.
+- The CI workflow repeats type checking, the static build and artifact path
+  verification before uploading `dist/` to GitHub Pages.
+
+## Results
+
+| Check                                                  | Result                                                                                                                                                           | Evidence                                                |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Strict TypeScript and static production build          | Passed; zero errors, warnings or hints; 12 generated pages                                                                                                       | `npm run build`                                         |
+| All routes at 390, 768 and 1440px                      | 36 passing route/width checks; expected 200 responses and real 404 for the unknown route                                                                         | `.qa/release/report.json`                               |
+| Responsive overflow                                    | None at the 36 main checks; none on Home, Facility Management and Contact at 320, 1024 and 1920px                                                                | `.qa/release/additional-widths.json`                    |
+| Automated WCAG accessibility                           | Zero axe violations at all 36 main route/width checks                                                                                                            | `.qa/release/report.json`                               |
+| Console errors, broken rendered images and local links | None                                                                                                                                                             | `.qa/release/report.json`                               |
+| Keyboard and navigation                                | Skip link focuses main; selector supports click, arrows and Home; desktop and mobile menus close with Escape                                                     | `.qa/release/report.json`                               |
+| Enquiry behaviour                                      | Invalid fields blocked; service query preselected; an actual text file with the entered content downloads; confirmation receives focus and says nothing was sent | `.qa/release/enquiry-ready.png` and `report.json`       |
+| No-JavaScript fallback                                 | Navigation and blank enquiry template remain available                                                                                                           | `.qa/release/report.json`                               |
+| Reduced motion                                         | Complete visible headings and zero transition duration                                                                                                           | `.qa/release/home-reduced-motion.png` and `report.json` |
+| Content/metadata audit                                 | Zero FAIL, 23 reviewed WARN                                                                                                                                      | `.qa/release/audit.txt`                                 |
+| Mobile loading lab sample                              | LCP 1,820ms; CLS 0.03878                                                                                                                                         | `.qa/release/performance.json`                          |
+| Estimated heaviest page                                | Home, approximately 414KB                                                                                                                                        | `.qa/release/audit.txt`                                 |
+
+The lab sample uses headless Microsoft Edge at 390×844, four-times CPU slowdown,
+150ms latency and 1.6Mbps download on the local production server. It is a lab
+sample, not field performance. The audit's separate JavaScript figure rounds to
+zero; small Astro-inlined interaction scripts remain part of the HTML.
+
+## Visual review
+
+The independent Awwwards-style estimate is **6.88/10**. The largest remaining
+limits are approved company identity and photography, verified project stories,
+and an official enquiry destination. This is an independent estimate, not an
+official award result.
+
+A final tablet refinement moved the maintenance introduction above its scope
+grid. The targeted desktop, tablet and phone checks in
+`.qa/release/final-care-check.json` pass with zero overflow and zero axe violations;
+the reviewer confirmed that the cramped tablet columns are resolved. The review
+covers 34 full-page/state captures plus these three final viewport captures.
+
+The final captures cover each page on desktop and phone, representative tablet
+layouts, the menu, service selection, keyboard focus, a button hover pair, the
+enquiry completion state and reduced motion. Independent reviewers used only
+screenshots and reports. The current release review is
+[the evidence-only critique](.qa/release/critic.md).
+
+Earlier full-page captures exposed an Edge capture artifact: responsive images
+were visible in the live viewport but omitted during the tool's transient resize.
+The QA script now renders explicitly at document height before capturing. The
+release images were inspected after that correction. This changes the capture
+method, not the website's DOM, styles or image content.
+
+This verification covers Edge automation and visual inspection. It does not claim
+physical-device, screen-reader, cross-browser or field-performance certification.
+Scroll FPS and exhaustive per-target hover measurements were not collected.
+
+## Launch dependencies
+
+The remaining audit warnings are exactly the absent production canonical URLs,
+Open Graph image and sitemap. A real domain and approved artwork are needed to
+finish those. The favicon target is deliberately empty while the company logo is
+pending. `robots.txt` and page metadata exclude this development site from indexing.
+
+The project has no invented project records, company photographs, official
+contacts, client logos, certifications, testimonials, company history or leadership
+profiles. All stock photography is marked illustrative and credited.
+
+Official contact details are still pending, as confirmed by the user. The enquiry
+form prepares a local file and does not deliver a message. Real delivery requires
+a configured destination/backend, server-side validation, spam protection, and
+verified success/error handling. Only show a sent confirmation after a real
+submission is accepted. Keep credentials out of browser code.
+
+The complete asset and business-information checklist, local commands and static
+deployment steps are in [README.md](README.md). Once the real assets and launch
+configuration are in place, `/jury <url>` can provide a fresh evidence-based score.

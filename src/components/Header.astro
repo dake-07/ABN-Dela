@@ -1,0 +1,105 @@
+---
+import { withBase, routePath } from '../utils/paths';
+import { services } from '../data/company';
+import Button from './Button.astro';
+const path = routePath(Astro.url.pathname);
+const current = (href: string) =>
+  path === href ? ('page' as const) : undefined;
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a
+      class="wordmark"
+      href={withBase('/')}
+      aria-label="ABN Dela Fortress Ltd home"
+    >
+      <strong>ABN DELA</strong>
+      <span>FORTRESS LTD</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+      hidden
+    >
+      <span>Menu</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
+      <a href={withBase('/')} aria-current={current('/')}>
+        Home
+      </a>
+      <a href={withBase('/about')} aria-current={current('/about')}>
+        About us
+      </a>
+      <details class="services-menu">
+        <summary class:list={[path.startsWith('/services') && 'active']}>
+          Services<span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="service-dropdown">
+          <a href={withBase('/services')} aria-current={current('/services')}>
+            All services
+          </a>
+          {services.map((service) => (
+            <a
+              href={withBase(`/services/${service.slug}`)}
+              aria-current={current(`/services/${service.slug}`)}
+            >
+              {service.name}
+            </a>
+          ))}
+        </div>
+      </details>
+      <a href={withBase('/projects')} aria-current={current('/projects')}>
+        Projects
+      </a>
+      <a href={withBase('/contact')} aria-current={current('/contact')}>
+        Contact
+      </a>
+      <Button href={withBase('/contact')} class="header-cta">
+        Prepare an enquiry
+      </Button>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('.main-nav');
+  const dropdown = document.querySelector<HTMLDetailsElement>('.services-menu');
+  if (toggle && nav) {
+    toggle.hidden = false;
+    const close = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.querySelector('span')!.textContent = 'Menu';
+      nav.classList.remove('is-open');
+    };
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+      nav.classList.toggle('is-open', open);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (dropdown?.open) {
+          dropdown.open = false;
+          dropdown.querySelector('summary')?.focus();
+        } else if (toggle.getAttribute('aria-expanded') === 'true') {
+          close();
+          toggle.focus();
+        }
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (
+        event.target instanceof Node &&
+        !dropdown?.contains(event.target) &&
+        dropdown
+      )
+        dropdown.open = false;
+    });
+    matchMedia('(min-width: 901px)').addEventListener('change', close);
+  }
+</script>

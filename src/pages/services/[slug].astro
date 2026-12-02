@@ -1,0 +1,226 @@
+---
+import { withBase } from '../../utils/paths';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import ClosingCTA from '../../components/ClosingCTA.astro';
+import Button from '../../components/Button.astro';
+import CapabilityPath from '../../components/CapabilityPath.astro';
+import { services, type Service } from '../../data/company';
+export const getStaticPaths = (() =>
+  services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }))) satisfies GetStaticPaths;
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const related = services.filter(
+  (item) => item.slug !== service.slug && item.priority === 'primary',
+);
+---
+
+<BaseLayout title={service.name} description={service.summary}>
+  <section
+    class:list={[
+      'service-detail-hero',
+      !service.image && 'service-detail-hero--text',
+    ]}
+  >
+    <div class="container service-detail-title">
+      <a href={withBase('/services')} class="breadcrumb">
+        Our services
+      </a>
+      <p class="label">{service.name}</p>
+      <h1>{service.headline}</h1>
+      <p>{service.summary}</p>
+      <Button href={withBase(`/contact?service=${service.slug}#enquiry`)}>
+        Prepare a service enquiry
+      </Button>
+    </div>
+    {service.image && (
+      <Photo photo={service.image} priority class="service-detail-photo" />
+    )}
+  </section>
+  {service.priority === 'primary' && <CapabilityPath />}
+  <section class="section overview-section">
+    <div class="container introduction-grid">
+      <h2>{service.verb}</h2>
+      <p class="large-copy">{service.introduction}</p>
+    </div>
+  </section>
+  {service.slug === 'facility-management' ? (
+    <section class="section care-scope">
+      <div class="container care-scope-grid">
+        <div>
+          <p class="label">A property, considered as a whole</p>
+          <h2>
+            Inside.
+            <br /> Outside.
+            <br /> Every day.
+          </h2>
+          <p>
+            Building services and grounds care belong in the same conversation.
+            Agree the areas, tasks and practical arrangements around how your
+            property is used.
+          </p>
+        </div>
+        <dl class="care-areas">
+          {service.scope.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ) : service.slug === 'civil-engineering' ? (
+    <section class="section engineering-scope">
+      <div class="container">
+        <div class="section-heading">
+          <h2>
+            Work below the surface.
+            <br /> Value above it.
+          </h2>
+          <p>
+            Different civil works serve different needs. Define the site and
+            specifications, then agree the work that supports them.
+          </p>
+        </div>
+        <div class="engineering-areas">
+          {[
+            {
+              name: 'Prepare the ground',
+              items: service.scope.filter((item) =>
+                ['Earthworks', 'Site preparation'].includes(item.name),
+              ),
+            },
+            {
+              name: 'Shape the infrastructure',
+              items: service.scope.filter((item) =>
+                ['Roads & drainage', 'Concrete works'].includes(item.name),
+              ),
+            },
+            {
+              name: 'Coordinate the delivery',
+              items: service.scope.filter(
+                (item) => item.name === 'Infrastructure & supervision',
+              ),
+            },
+          ].map((group) => (
+            <div>
+              <h3>{group.name}</h3>
+              <dl>
+                {group.items.map((item) => (
+                  <div>
+                    <dt>{item.name}</dt>
+                    <dd>{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : service.slug === 'construction' ? (
+    <section class="section construction-scope">
+      <div class="container">
+        <div class="section-heading">
+          <h2>
+            A building’s purpose
+            <br />
+            shapes the work.
+          </h2>
+          <p>
+            New buildings and existing spaces. A construction scope that
+            responds to the way people will use them.
+          </p>
+        </div>
+        <dl class="building-types">
+          {service.scope.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ) : (
+    <section
+      class:list={['section scope-section', `scope-section--${service.slug}`]}
+    >
+      <div class="container">
+        <div class="section-heading">
+          <h2>
+            {service.slug === 'general-supplies'
+              ? 'What we supply.'
+              : service.slug === 'agriculture'
+                ? 'From farm operations to inputs.'
+                : 'A clear scope of service.'}
+          </h2>
+          <p>
+            {service.slug === 'general-supplies'
+              ? 'Start with a specification and quantities. Requirements and availability are reviewed before an order is agreed.'
+              : 'The right scope starts with your needs. These are the areas we can discuss with you.'}
+          </p>
+        </div>
+        <dl class="scope-list">
+          {service.scope.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )}
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>
+          {service.slug === 'facility-management'
+            ? 'Care that fits the property.'
+            : service.slug === 'construction'
+              ? 'From plans to handover.'
+              : service.slug === 'agriculture'
+                ? 'Work with the operation.'
+                : service.slug === 'general-supplies'
+                  ? 'From a list to an agreed order.'
+                  : 'A considered sequence of work.'}
+        </h2>
+      </div>
+      <ol
+        class:list={[
+          'delivery-list',
+          service.slug === 'facility-management' && 'delivery-list--care',
+        ]}
+      >
+        {service.approach.map((step) => (
+          <li>
+            <h3>{step.name}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="related-services container">
+    <h2>Explore our other capabilities.</h2>
+    <div>
+      {related.map((item) => (
+        <a class="text-link" href={withBase(`/services/${item.slug}`)}>
+          {item.name}
+        </a>
+      ))}
+    </div>
+  </section>
+  <ClosingCTA
+    title={service.question}
+    description="Share the scope, location and outcome you have in mind. We’ll start from there."
+  />
+</BaseLayout>

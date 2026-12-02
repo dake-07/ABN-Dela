@@ -1,0 +1,106 @@
+---
+import { withBase } from '../utils/paths';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import Button from '../components/Button.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { company, values } from '../data/company';
+---
+
+<BaseLayout
+  title="About our company"
+  description="Meet ABN Dela Fortress, a Ghanaian company bringing together property, infrastructure, agriculture and supply services."
+>
+  <section class="page-heading container">
+    <p class="label">About ABN Dela Fortress</p>
+    <h1>
+      A practical partner.
+      <br /> A wider perspective.
+    </h1>
+    <p class="page-lead">
+      Different capabilities, united by a commitment to dependable service and
+      long-term client relationships.
+    </p>
+  </section>
+  <Photo photo="labadi" class="wide-photo container" sizes="90vw" priority />
+  <section class="section">
+    <div class="container introduction-grid">
+      <h2>
+        Rooted in Ghana.
+        <br /> Focused on your needs.
+      </h2>
+      <div class="prose">
+        <p>
+          ABN Dela Fortress Ltd is a Ghanaian multi-sector company operating
+          across facility management, civil engineering, construction, animal
+          and crop farming, and the supply of general goods.
+        </p>
+        <p>
+          Our services support organisations and individuals with practical
+          needs, from building and maintaining properties to managing
+          agricultural activities and sourcing supplies. We aim to make each
+          relationship professional, responsive and worthwhile.
+        </p>
+        <Button href={withBase('/services')}>Explore our capabilities</Button>
+      </div>
+    </div>
+  </section>
+  <section class="purpose-section">
+    <div class="container purpose-grid">
+      <article>
+        <p class="label">Our vision</p>
+        <h2>
+          A trusted name.
+          <br /> A positive contribution.
+        </h2>
+        <p>{company.vision}</p>
+      </article>
+      <article>
+        <p class="label">Our mission</p>
+        <h2>
+          Dependable solutions.
+          <br /> Shared value.
+        </h2>
+        <p>{company.mission}</p>
+      </article>
+    </div>
+  </section>
+  <section id="our-values" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What we stand for.</h2>
+        <p>
+          Our values guide how we approach clients, colleagues, partners and the
+          communities connected to our work.
+        </p>
+      </div>
+      <ul class="values-list">
+        {values.map((value) => (
+          <li>{value}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section audience-section">
+    <div class="container introduction-grid">
+      <h2>
+        For organisations.
+        <br /> For communities.
+        <br /> For individuals.
+      </h2>
+      <div class="prose">
+        <p>
+          We serve private companies, public bodies and local authorities,
+          schools and hospitals, religious organisations, NGOs and development
+          agencies.
+        </p>
+        <p>
+          We also work with property owners, contractors and developers, farmers
+          and agribusinesses, and individual customers. The starting point is
+          always the same: understanding what you need.
+        </p>
+      </div>
+    </div>
+  </section>
+  <ClosingCTA />
+</BaseLayout>

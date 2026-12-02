@@ -1,0 +1,203 @@
+---
+import { withBase } from '../utils/paths';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/company';
+---
+
+<BaseLayout
+  title="Contact & project enquiries"
+  description="Prepare a project enquiry for ABN Dela Fortress. Outline your construction, engineering, facility management, agriculture or supply needs."
+>
+  <section class="page-heading container">
+    <p class="label">Start a conversation</p>
+    <h1>
+      Tell us what
+      <br /> you have in mind.
+    </h1>
+    <p class="page-lead">
+      A new building. A property to care for. A practical challenge to solve.
+      Start with what you need.
+    </p>
+  </section>
+  <section class="section contact-section container">
+    <aside>
+      <h2>A useful first brief.</h2>
+      <p>
+        You don’t need to have every detail worked out. Tell us about the task,
+        its location and the outcome you want.
+      </p>
+      <ul class="contact-prompts">
+        <li>What is the work or requirement?</li>
+        <li>Where is it needed?</li>
+        <li>Is there a preferred timeline?</li>
+        <li>Are there plans or specifications?</li>
+      </ul>
+      <div class="contact-notice">
+        <h3>Contact details are being confirmed.</h3>
+        <p>
+          Official email, phone and office details will be published once
+          confirmed. This form prepares an enquiry file for you; it does not
+          send anything to our team.
+        </p>
+      </div>
+    </aside>
+    <div id="enquiry">
+      <h2>Prepare your enquiry.</h2>
+      <p class="form-intro">
+        Create a text file to keep and share once an official contact channel is
+        available. Fields marked * are required.
+      </p>
+      <a
+        class="text-link template-link"
+        href={withBase('/enquiry-template.txt')}
+        download
+      >
+        Download a blank enquiry template
+      </a>
+      <form id="enquiry-form" hidden>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name *</label>
+            <input
+              id="name"
+              name="name"
+              autocomplete="name"
+              maxlength="120"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="organisation">Organisation</label>
+            <input
+              id="organisation"
+              name="organisation"
+              autocomplete="organization"
+              maxlength="160"
+            />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="40"
+            />
+          </div>
+          <div class="field field-full">
+            <label for="service">Service of interest *</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              {services.map((service) => (
+                <option value={service.slug}>{service.name}</option>
+              ))}
+              <option value="other">Help me find the right service</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="message">Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              minlength="10"
+              maxlength="10000"
+              required
+            ></textarea>
+          </div>
+        </div>
+        <button class="button button--primary" type="submit">
+          <span>Create enquiry file</span>
+        </button>
+        <p
+          id="form-status"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+        ></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry-form');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  if (form && status) {
+    form.hidden = false;
+    const name = form.querySelector<HTMLInputElement>('#name');
+    const message = form.querySelector<HTMLTextAreaElement>('#message');
+    name?.addEventListener('input', () => {
+      name.setCustomValidity(
+        name.value.trim() ? '' : 'Please enter your name.',
+      );
+    });
+    message?.addEventListener('input', () => {
+      message.setCustomValidity(
+        message.value.trim().length >= 10
+          ? ''
+          : 'Please describe your requirement in at least 10 characters.',
+      );
+    });
+    const selected = new URLSearchParams(location.search).get('service');
+    const select = form.querySelector<HTMLSelectElement>('#service');
+    if (
+      select &&
+      selected &&
+      [...select.options].some((option) => option.value === selected)
+    )
+      select.value = selected;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const lines = [
+        'ABN DELA FORTRESS LTD / ENQUIRY BRIEF',
+        '',
+        'Prepared locally. This enquiry has NOT been sent.',
+        '',
+        ...['name', 'organisation', 'email', 'phone'].map(
+          (key) =>
+            `${key.charAt(0).toUpperCase() + key.slice(1)}: ${String(data.get(key) ?? '').trim() || 'Not provided'}`,
+        ),
+        `Service: ${select?.selectedOptions[0]?.textContent ?? ''}`,
+        '',
+        'Requirements:',
+        String(data.get('message')).trim(),
+        '',
+        'Share this file only through a confirmed official company contact channel.',
+      ];
+      try {
+        const url = URL.createObjectURL(
+          new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
+        );
+        const download = document.createElement('a');
+        download.href = url;
+        download.download = 'ABN-Dela-enquiry.txt';
+        document.body.append(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent =
+          'Your enquiry file is ready. Nothing has been sent to ABN Dela Fortress.';
+        status.focus();
+      } catch {
+        status.textContent =
+          'The file could not be prepared. Please download the blank template above and fill it in.';
+        status.focus();
+      }
+    });
+  }
+</script>

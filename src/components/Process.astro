@@ -1,0 +1,26 @@
+---
+import { process } from '../data/company';
+---
+
+<section class="section process-section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>
+        A clear path,
+        <br /> from first conversation.
+      </h2>
+      <p>
+        Good delivery starts with understanding the task. This is how we
+        approach the work.
+      </p>
+    </div>
+    <ol class="process-list">
+      {process.map((step) => (
+        <li>
+          <h3>{step.name}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

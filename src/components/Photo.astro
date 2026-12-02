@@ -1,0 +1,42 @@
+---
+import { withBase } from '../utils/paths';
+import { Image } from 'astro:assets';
+import { photos, type PhotoKey } from '../data/assets';
+interface Props {
+  photo: PhotoKey;
+  priority?: boolean;
+  class?: string;
+  caption?: boolean;
+  sizes?: string;
+}
+const {
+  photo,
+  priority = false,
+  class: className,
+  caption = true,
+  sizes = '(max-width: 700px) 100vw, 60vw',
+} = Astro.props;
+const asset = photos[photo];
+---
+
+<figure class:list={['photo', className]}>
+  <Image
+    src={asset.src}
+    alt={asset.alt}
+    width={photo === 'labadi' ? 1600 : undefined}
+    height={photo === 'labadi' ? 900 : undefined}
+    fit="cover"
+    widths={[480, 800, 1200, 1600]}
+    sizes={sizes}
+    format="webp"
+    quality={80}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+  {caption && (
+    <figcaption>
+      {'notice' in asset ? asset.notice : 'Illustrative photography.'}{' '}
+      <a href={withBase('/credits')}>Image credits</a>
+    </figcaption>
+  )}
+</figure>

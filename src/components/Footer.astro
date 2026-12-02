@@ -1,0 +1,73 @@
+---
+import { withBase } from '../utils/paths';
+import { company, primaryServices, supportingServices } from '../data/company';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-intro">
+      <a
+        class="wordmark"
+        href={withBase('/')}
+        aria-label="ABN Dela Fortress Ltd home"
+      >
+        <strong>ABN DELA</strong>
+        <span>FORTRESS LTD</span>
+      </a>
+      <p>
+        A Ghanaian company.
+        <br /> A practical approach to better places.
+      </p>
+      <p class="fine-print">
+        Temporary text identity.
+        <br /> Approved company logo pending.
+      </p>
+    </div>
+    <div>
+      <h2>Our services</h2>
+      <ul>
+        {primaryServices.map((service) => (
+          <li>
+            <a href={withBase(`/services/${service.slug}`)}>{service.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Also from ABN Dela</h2>
+      <ul>
+        {supportingServices.map((service) => (
+          <li>
+            <a href={withBase(`/services/${service.slug}`)}>{service.name}</a>
+          </li>
+        ))}
+        <li>
+          <a href={withBase('/services')}>All services</a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2>Our company</h2>
+      <ul>
+        <li>
+          <a href={withBase('/about')}>About us</a>
+        </li>
+        <li>
+          <a href={withBase('/projects')}>Projects</a>
+        </li>
+        <li>
+          <a href={withBase('/contact')}>Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>
+      &copy; {new Date().getFullYear()} {company.name}
+    </p>
+    <p>
+      All photography is illustrative stock, not company work.{' '}
+      <a href={withBase('/credits')}>Credits & notices</a>
+    </p>
+  </div>
+</footer>

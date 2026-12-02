@@ -1,0 +1,65 @@
+---
+import { withBase } from '../utils/paths';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import ClosingCTA from '../components/ClosingCTA.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout
+  title="Project portfolio"
+  description="Our ABN Dela Fortress project portfolio is being prepared. Verified project details and approved photography will be shared when ready."
+>
+  <section class="page-heading container">
+    <p class="label">Our projects</p>
+    <h1>
+      Good work deserves
+      <br /> a clear record.
+    </h1>
+    <p class="page-lead">
+      The places, challenges and practical decisions behind our work.
+    </p>
+  </section>
+  {projects.length > 0 ? (
+    <section
+      class="container section project-grid"
+      aria-label="Verified projects"
+    >
+      {projects.map((project) => (
+        <article>
+          <img
+            src={withBase(project.image)}
+            alt={project.imageAlt}
+            width="900"
+            height="600"
+            loading="lazy"
+          />
+          <p class="label">
+            {project.service} / {project.status}
+          </p>
+          <h2>{project.title}</h2>
+          <p>{project.location}</p>
+          <p>{project.description}</p>
+        </article>
+      ))}
+    </section>
+  ) : (
+    <section class="container portfolio-empty">
+      <span class="empty-rule" aria-hidden="true"></span>
+      <div>
+        <p class="label">Portfolio coming soon</p>
+        <h2>
+          We’re preparing
+          <br /> our project stories.
+        </h2>
+        <p>
+          Verified project information and approved photography will be added
+          here when ready. In the meantime, explore the scope of our services to
+          see how we can support your needs.
+        </p>
+        <Button href={withBase('/services')}>Explore our services</Button>
+      </div>
+    </section>
+  )}
+  <ClosingCTA title="Your next project starts here." />
+</BaseLayout>

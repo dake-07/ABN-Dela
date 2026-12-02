@@ -1,0 +1,29 @@
+---
+import { withBase, routePath } from '../utils/paths';
+import { primaryServices } from '../data/company';
+const stages = [
+  { label: 'Prepare', slug: 'civil-engineering' },
+  { label: 'Build', slug: 'construction' },
+  { label: 'Care', slug: 'facility-management' },
+];
+const path = routePath(Astro.url.pathname);
+---
+
+<nav
+  class="capability-path"
+  aria-label="Capabilities through the life of a place"
+>
+  <div class="container capability-path-inner">
+    {stages.map((stage) => (
+      <a
+        href={withBase(`/services/${stage.slug}`)}
+        aria-current={path === `/services/${stage.slug}` ? 'page' : undefined}
+      >
+        <span>{stage.label}</span>
+        <strong>
+          {primaryServices.find((service) => service.slug === stage.slug)?.name}
+        </strong>
+      </a>
+    ))}
+  </div>
+</nav>
