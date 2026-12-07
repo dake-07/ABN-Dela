@@ -59,8 +59,8 @@ TypeScript 5.9 matches the Astro checker's supported versions.
 | `/services/construction`        | Residential, commercial, institutional and refurbishment work                                               |
 | `/services/agriculture`         | Poultry, livestock, crops, farm management and inputs                                                       |
 | `/services/general-supplies`    | Product categories and specification-based enquiry guidance                                                 |
-| `/portfolio`                    | 14 company films, a featured walkthrough, exterior/interior collections and visual descriptions             |
-| `/projects`                     | Static redirect to Portfolio, preserving the previous URL                                                   |
+| `/projects`                     | 14 company films, a featured walkthrough, exterior/interior collections and visual descriptions             |
+| `/portfolio`                    | Redirect to Projects, preserving the former Portfolio URL                                                   |
 | `/contact`                      | Validated, local enquiry-file preparation and blank template download                                       |
 | `/credits`                      | Photography licences, sources and development notices                                                       |
 | `/404.html`                     | Designed not-found page                                                                                     |
@@ -121,7 +121,7 @@ Add a suitable privacy notice when submission starts processing personal data.
   loading, keyboard disclosure, shareable selection URLs, single playback,
   responsive axe/overflow checks, the Projects redirect and no-JavaScript access.
 
-## Portfolio media
+## Project films
 
 The user supplied 14 recordings in the local `media/` folder as company work and
 chose silent viewing copies. The originals and the duplicate MP4 at the workspace

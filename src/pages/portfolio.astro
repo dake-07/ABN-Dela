@@ -1,186 +1,30 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ClosingCTA from '../components/ClosingCTA.astro';
-import FilmPlayer from '../components/FilmPlayer.astro';
-import { films, filmChapters } from '../data/portfolio';
 import { withBase } from '../utils/paths';
-import '../styles/portfolio.css';
-
-const featured = films[0];
+const destination = withBase('/projects');
+const canonical = Astro.site
+  ? new URL(destination, Astro.site).href
+  : undefined;
 ---
 
-<BaseLayout
-  title="Portfolio | Work in motion"
-  description="Explore ABN Dela Fortress's work through company films of residential buildings, courtyards, interiors, joinery and finishing details."
->
-  <section class="container portfolio-heading">
-    <div>
-      <p class="label">Our portfolio / Work in motion</p>
-      <h1>
-        The work,
-        <br />
-        in view.
-      </h1>
-    </div>
-    <div class="portfolio-intro">
-      <p>
-        From the approach to a home to the details within. Take a closer look at
-        our work, one film at a time.
-      </p>
-      <p class="portfolio-count">
-        <strong>{films.length}</strong> films from ABN Dela Fortress
-      </p>
-    </div>
-  </section>
-
-  <section
-    class="container featured-film"
-    aria-labelledby="featured-film-title"
-  >
-    <div class="featured-film-heading">
-      <div>
-        <p class="label">Featured walkthrough</p>
-        <h2 id="featured-film-title">{featured.title}</h2>
-      </div>
-      <a class="text-link" href="#film-collection">
-        Explore all films <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-    <FilmPlayer film={featured} />
-  </section>
-
-  <section
-    class="film-collection"
-    id="film-collection"
-    aria-labelledby="collection-title"
-  >
-    <div class="container">
-      <div class="collection-heading">
-        <div>
-          <p class="label">The film collection</p>
-          <h2 id="collection-title">Look a little closer.</h2>
-        </div>
-        <p>
-          Open a film to watch. All films are silent, with playback controls and
-          written visual descriptions.
-        </p>
-      </div>
-      <nav class="film-chapter-nav" aria-label="Film collections">
-        {filmChapters.map((chapter) => (
-          <a href={`#${chapter.id}`}>
-            {chapter.label}
-            <span>
-              {films.filter((film) => film.chapter === chapter.id).length} films{' '}
-              <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-        ))}
-      </nav>
-      {filmChapters.map((chapter, chapterIndex) => (
-        <section
-          class="film-chapter"
-          id={chapter.id}
-          aria-labelledby={`${chapter.id}-title`}
-        >
-          <div class="film-chapter-intro">
-            <p class="label">
-              Collection {String(chapterIndex + 1).padStart(2, '0')}
-            </p>
-            <h3 id={`${chapter.id}-title`}>{chapter.label}</h3>
-            <p>{chapter.introduction}</p>
-          </div>
-          <div class="film-index">
-            {films
-              .filter((film) => film.chapter === chapter.id)
-              .map((film) => (
-                <details
-                  class="film-entry"
-                  id={`film-${film.id}`}
-                  name="portfolio-films"
-                >
-                  <summary>
-                    <span class="film-number">{film.number}</span>
-                    <img
-                      src={withBase(film.poster)}
-                      alt=""
-                      width="120"
-                      height="88"
-                      loading="lazy"
-                    />
-                    <span class="film-entry-title">
-                      {film.title}
-                      <span class="film-entry-meta">
-                        {film.duration} <span aria-hidden="true">·</span> Silent
-                        film
-                      </span>
-                    </span>
-                    <span class="film-toggle-icon" aria-hidden="true"></span>
-                  </summary>
-                  <div class="film-entry-content">
-                    <FilmPlayer film={film} />
-                    <a class="film-permalink" href={`#film-${film.id}`}>
-                      Link to this film <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </details>
-              ))}
-          </div>
-        </section>
-      ))}
-      <p class="portfolio-source-note">
-        Company-supplied footage. Film titles describe the views shown; they do
-        not identify individual clients or locations.
-      </p>
-    </div>
-  </section>
-  <ClosingCTA title="Have a project in mind?" />
-</BaseLayout>
-
-<script>
-  const entries = [
-    ...document.querySelectorAll<HTMLDetailsElement>('.film-entry'),
-  ];
-  const videos = [
-    ...document.querySelectorAll<HTMLVideoElement>('.film-player video'),
-  ];
-
-  const revealLinkedFilm = () => {
-    const id = location.hash.slice(1);
-    const entry = entries.find((item) => item.id === id);
-    if (entry) entry.open = true;
-  };
-  revealLinkedFilm();
-  window.addEventListener('hashchange', revealLinkedFilm);
-
-  entries.forEach((entry) => {
-    entry.addEventListener('toggle', () => {
-      if (!entry.open) {
-        entry.querySelector('video')?.pause();
-        if (location.hash === `#${entry.id}`) {
-          history.replaceState(null, '', location.pathname + location.search);
-        }
-        return;
-      }
-      entries.forEach((other) => {
-        if (other !== entry) other.open = false;
-      });
-      history.replaceState(null, '', `#${entry.id}`);
-    });
-  });
-
-  videos.forEach((video) => {
-    video.addEventListener('play', () => {
-      videos.forEach((other) => {
-        if (other !== video) other.pause();
-      });
-    });
-    video.addEventListener('error', () => {
-      const caption = video.closest('figure')?.querySelector('.film-note');
-      if (caption) {
-        caption.setAttribute('role', 'status');
-        caption.textContent =
-          'The film could not load. Use “Open video file” below to try it directly.';
-      }
-    });
-  });
-</script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Projects | ABN Dela Fortress Ltd</title>
+    <link rel="icon" type="image/png" href={withBase('/brand/favicon.png')} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <script is:inline define:vars={{ destination }}>
+      location.replace(destination + location.search + location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    </noscript>
+  </head>
+  <body>
+    <p>
+      Our project films have moved. <a href={destination}>Open Projects</a>.
+    </p>
+  </body>
+</html>

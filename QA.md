@@ -1,5 +1,15 @@
 # Verification and launch status
 
+## Projects rename — 7 December 2026
+
+The collection is now Projects at `/projects/`. Navigation, homepage links,
+credits and page metadata use the new name. `/portfolio/` redirects to Projects
+and retains query strings and film fragments with JavaScript; the no-JavaScript
+redirect also works. Build and all 534 artifact references pass. Targeted browser
+checks at 320, 390, 901 and 1440px verify the label, canonical URL, 14 players,
+homepage links, redirects and shared-film selection with no console errors or
+overflow. Evidence: `.qa/projects-rename.json`.
+
 ## Portfolio update — 7 December 2026
 
 - Production build: 13 static pages; type check has zero errors, warnings or hints.

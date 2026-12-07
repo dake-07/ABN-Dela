@@ -28,7 +28,7 @@ try {
   page.on('request', (request) => {
     if (request.url().includes('.mp4')) mediaRequests.push(request.url());
   });
-  await page.goto(`${origin}/portfolio/`, { waitUntil: 'networkidle' });
+  await page.goto(`${origin}/projects/`, { waitUntil: 'networkidle' });
   assert.equal(await page.locator('video').count(), 14);
   assert.equal(await page.locator('.film-entry').count(), 13);
   assert.equal(mediaRequests.length, 0);
@@ -150,7 +150,7 @@ try {
     fullPage: true,
   });
 
-  await page.goto(`${origin}/portfolio/#film-built-in-wardrobes`, {
+  await page.goto(`${origin}/projects/#film-built-in-wardrobes`, {
     waitUntil: 'networkidle',
   });
   assert.equal(
@@ -169,12 +169,12 @@ try {
     'A direct film link opens the correct entry; closing it clears the selection URL',
   );
 
-  await page.goto(`${origin}/projects/`, { waitUntil: 'networkidle' });
+  await page.goto(`${origin}/portfolio/`, { waitUntil: 'networkidle' });
   assert.equal(
     new URL(page.url()).pathname,
-    new URL(`${origin}/portfolio/`).pathname,
+    new URL(`${origin}/projects/`).pathname,
   );
-  checks.push('The previous Projects URL redirects to Portfolio');
+  checks.push('The previous Portfolio URL redirects to Projects');
 
   await context.close();
   const nojs = await browser.newContext({
@@ -182,7 +182,7 @@ try {
     viewport: { width: 390, height: 844 },
   });
   const fallback = await nojs.newPage();
-  await fallback.goto(`${origin}/portfolio/`);
+  await fallback.goto(`${origin}/projects/`);
   await fallback.locator('.film-entry > summary').first().click();
   assert.equal(
     await fallback.locator('.film-entry').first().getAttribute('open'),
