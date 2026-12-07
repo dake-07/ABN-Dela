@@ -2,6 +2,14 @@ import fs from 'node:fs/promises';
 await fs.mkdir('src/assets', { recursive: true });
 const photos = [
   {
+    file: 'residential.jpg',
+    id: '816198',
+    author: 'Kyla Rose Rockola',
+    source:
+      'https://www.pexels.com/photo/white-concrete-house-under-cloudy-sky-816198/',
+    alt: 'Cream-coloured residential house with a tiled roof, green lawn and palm trees',
+  },
+  {
     file: 'labadi.jpg',
     id: '1667324532788-cc134ba4aa15',
     author: 'Oswald Elsaboath',
@@ -33,7 +41,9 @@ const photos = [
 await Promise.all(
   photos.map(async (p) => {
     const response = await fetch(
-      `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=1800&q=85&fm=jpg`,
+      p.file === 'residential.jpg'
+        ? 'https://images.pexels.com/photos/816198/pexels-photo-816198.jpeg'
+        : `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=1800&q=85&fm=jpg`,
     );
     if (!response.ok) throw new Error(`${p.file}: ${response.status}`);
     await fs.writeFile(
@@ -48,7 +58,15 @@ await fs.writeFile(
   JSON.stringify(
     photos.map((p) => ({
       ...p,
-      license: 'Unsplash License',
+      license:
+        p.file === 'residential.jpg' ? 'Pexels License' : 'Unsplash License',
+      ...(p.file === 'residential.jpg'
+        ? {
+            licenseUrl: 'https://www.pexels.com/license/',
+            width: 5690,
+            height: 3793,
+          }
+        : {}),
       illustrative: true,
       replaceWithClientPhotography: true,
     })),

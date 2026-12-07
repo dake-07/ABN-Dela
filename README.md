@@ -78,9 +78,12 @@ TypeScript 5.9 matches the Astro checker's supported versions.
 - `public/fonts/`: local Archivo WOFF2 and its SIL Open Font License.
 - `src/assets/fonts/`: the bundled Archivo font used by CSS and the preload.
 
-The four photographs are real, licensed Unsplash stock and explicitly identified
+The five photographs are real, licensed Unsplash/Pexels stock and explicitly identified
 as illustrative, including a Ghanaian architecture photograph on About. They do not represent company projects, staff or equipment. The
 company logo is cropped directly from the client-supplied letterhead in `m.pdf`.
+The residential hero uses a 5690 × 3793px source photograph with responsive WebP
+variants up to 2400px and a 1600px fallback; its source and photographer are
+credited on the site. It is illustrative photography, not company project evidence.
 `public/brand/` contains that raster lockup and a favicon cropped from its shield.
 The source artwork is retained without redrawing; a vector original would improve
 sharpness on high-density displays.

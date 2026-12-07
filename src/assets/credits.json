@@ -1,5 +1,18 @@
 [
   {
+    "file": "residential.jpg",
+    "id": "816198",
+    "author": "Kyla Rose Rockola",
+    "source": "https://www.pexels.com/photo/white-concrete-house-under-cloudy-sky-816198/",
+    "alt": "Cream-coloured residential house with a tiled roof, green lawn and palm trees",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "width": 5690,
+    "height": 3793,
+    "illustrative": true,
+    "replaceWithClientPhotography": true
+  },
+  {
     "file": "labadi.jpg",
     "id": "1667324532788-cc134ba4aa15",
     "author": "Oswald Elsaboath",

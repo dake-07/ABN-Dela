@@ -1,5 +1,17 @@
 # Verification and launch status
 
+## Residential hero — 7 December 2026
+
+The homepage hero now uses a 5690 × 3793px residential property photograph from
+Pexels, credited to Kyla Rose Rockola and labelled illustrative. Responsive WebP
+variants run from 480px to 2400px, with a 1600px fallback. The source metadata,
+licence and retrieval script are updated. Build/type checks pass without errors,
+warnings or hints; all 535 artifact references resolve. Browser checks at 320,
+390, 768, 1440 and 1920px verify successful image decoding and no overflow. The
+1920px/2× test selects the 2400px variant. Desktop/mobile crops were visually
+reviewed, and the credits page exposes the photographer and Pexels licence.
+Evidence: `.qa/hero-refresh/report.json` and the matching hero captures.
+
 ## Projects rename — 7 December 2026
 
 The collection is now Projects at `/projects/`. Navigation, homepage links,
