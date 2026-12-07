@@ -32,6 +32,7 @@ const routes = [
   '/services/agriculture',
   '/services/general-supplies',
   '/projects',
+  '/portfolio',
   '/contact',
   '/credits',
   '/not-a-page',

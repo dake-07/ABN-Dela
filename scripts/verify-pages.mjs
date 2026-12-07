@@ -61,7 +61,9 @@ for (const file of files.filter((file) => /\.(html|css)$/.test(file))) {
     const tag = match[0];
     // Canonical URLs describe documents rather than downloadable resources.
     if (/\brel=["']canonical["']/.test(tag)) continue;
-    for (const attribute of tag.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
+    for (const attribute of tag.matchAll(
+      /\b(?:href|src|poster)=["']([^"']+)["']/g,
+    )) {
       check(attribute[1], relative, sourceUrl);
     }
     const srcset = tag.match(/\bsrcset=["']([^"']+)["']/);

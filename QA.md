@@ -1,5 +1,39 @@
 # Verification and launch status
 
+## Portfolio update — 7 December 2026
+
+- Production build: 13 static pages; type check has zero errors, warnings or hints.
+- Artifact checks: all 534 local HTML/CSS/media/poster references resolve beneath
+  the GitHub Pages project path.
+- Media inspection: all 14 MP4s contain H.264 video without audio; MP4 indexes
+  precede media data, durations match the originals within 0.15 seconds, and
+  displayed file sizes match the prepared files. Evidence:
+  `.qa/portfolio/media-check.json`.
+- Dedicated browser QA: all 14 films decode and seek; only one plays at a time;
+  closing a disclosure pauses it; film URLs open the matching entry; native
+  disclosures, controls and file links work with JavaScript disabled.
+- Initial page load requests zero MP4 files. Nothing plays automatically.
+- Portfolio widths 320, 390, 768, 901, 1024 and 1440px have zero overflow and zero
+  automated WCAG axe violations. Evidence: `.qa/portfolio/browser/report.json`.
+- Final site-wide run: all 13 routes at 390, 768 and 1440px pass (39 route/width
+  checks), with zero console errors, broken links or rendered images. The old
+  Projects URL reaches Portfolio without the initial redirect icon request.
+  Evidence: `.qa/portfolio/final-routes/report.json`.
+- Desktop and mobile captures were visually reviewed; two still-frame choices
+  were refined to show the actual staircase and joinery instead of blank walls.
+- Design and fresh Web Interface Guidelines review covered labels, semantic
+  controls, visual text alternatives, focus, touch targets, image dimensions,
+  responsive layout, state URLs, fallbacks, on-demand media and hover feedback.
+  The guideline source is
+  [Vercel Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md).
+
+The original recordings and duplicate root MP4 remain untouched and local.
+Only the silent viewing copies and their real frame previews are published.
+Source audio was omitted at the user's explicit choice. Individual project names,
+clients, locations, contract scope and completion dates are not inferred from
+the recordings. Physical-device and assistive-technology certification are not
+claimed by these checks.
+
 Verified on 2 December 2026 against the production build. A GitHub Actions
 deployment workflow is configured for `dake-07/ABN-Dela`; the site retains its
 noindex preview status while verified project content and remaining launch assets

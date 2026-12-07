@@ -7,6 +7,7 @@ import ServiceExplorer from '../components/ServiceExplorer.astro';
 import Process from '../components/Process.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
 import { supportingServices } from '../data/company';
+import { films } from '../data/portfolio';
 ---
 
 <BaseLayout title="Construction, engineering & property care">
@@ -70,6 +71,39 @@ import { supportingServices } from '../data/company';
     </div>
   </section>
   <ServiceExplorer />
+  <section class="section home-portfolio">
+    <div class="container home-portfolio-inner">
+      <a
+        class="home-portfolio-image"
+        href={withBase('/portfolio')}
+        aria-label="Explore the ABN Dela Fortress portfolio"
+      >
+        <img
+          src={withBase(films[0].poster)}
+          alt="A house and paved courtyard shown in the company’s residential walkthrough"
+          width={films[0].width}
+          height={films[0].height}
+          loading="lazy"
+        />
+        <span aria-hidden="true">View the films ↗</span>
+      </a>
+      <div>
+        <p class="label">Company work / On film</p>
+        <h2>
+          See the spaces.
+          <br />
+          Notice the details.
+        </h2>
+        <p>
+          Step inside our work through residential walkthroughs, exterior views
+          and a closer look at the finishing details.
+        </p>
+        <a class="text-link" href={withBase('/portfolio')}>
+          Explore our portfolio <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
   <section class="section approach-home">
     <div class="container approach-grid">
       <div>

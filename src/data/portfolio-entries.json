@@ -1,0 +1,128 @@
+[
+  {
+    "id": "residential-walkthrough",
+    "source": "video_2026-12-07_15-11-52.mp4",
+    "title": "A home, from outside in",
+    "chapter": "featured",
+    "posterAt": 25,
+    "description": "A residential walkthrough, from the paved courtyard and balcony to the rooms, staircase and bathrooms within.",
+    "visualDescription": "The film opens outside a two-storey house, showing its paved courtyard, glazed balcony and entrance. The camera moves indoors through rooms with tiled floors, recessed ceilings, strip lighting and ceiling fans. It follows the staircase and shows doors, windows, bathroom basins, tiled walls and glass shower enclosures. Views of the ceilings and bathroom fittings close the walkthrough."
+  },
+  {
+    "id": "build-stages-interiors",
+    "source": "video_2026-12-07_15-12-47.mp4",
+    "title": "Build stages & interior spaces",
+    "chapter": "exteriors",
+    "posterAt": 7,
+    "description": "Exterior building views, followed by rooms, fitted kitchens and circulation spaces.",
+    "visualDescription": "A sequence begins with the exterior of a house, including a glazed balcony and courtyard, then shows an unfinished building facade. Later views move through an entrance, tiled bathroom, dining area, kitchen cabinetry and appliances. A curved staircase, indoor circulation areas, wall finishes, ceilings and lighting appear towards the end. The source changes between portrait and landscape framing."
+  },
+  {
+    "id": "courtyard-facade",
+    "source": "video_2026-12-07_15-12-54.mp4",
+    "title": "Courtyard & facade",
+    "chapter": "exteriors",
+    "posterAt": 55,
+    "description": "A walk along the paving, planted edges and stone-clad frontage of a home.",
+    "visualDescription": "The camera crosses a paved courtyard beside a white boundary wall and a narrow planted border. It turns towards a two-storey house with pale walls, textured stone cladding, dark window frames and a glazed balcony. Further views show the entrance, lawn edges and the relationship between the paving and the building frontage."
+  },
+  {
+    "id": "exterior-walkaround",
+    "source": "video_2026-12-07_15-13-29.mp4",
+    "title": "Around the exterior",
+    "chapter": "exteriors",
+    "posterAt": 9,
+    "description": "Closer views of the elevations, windows, boundary and paved access around a home.",
+    "visualDescription": "A handheld walkaround shows a two-storey house and its paved surroundings. The camera follows the side elevation, passing dark-framed windows, textured exterior walls and outdoor air-conditioning units, before returning to broader views of the frontage and boundary."
+  },
+  {
+    "id": "rooms-storage-kitchen",
+    "source": "video_2026-12-07_15-14-09.mp4",
+    "title": "Rooms, storage & kitchen",
+    "chapter": "interiors",
+    "posterAt": 72,
+    "description": "A closer look at tiled rooms, built-in storage and kitchen fittings.",
+    "visualDescription": "The walkthrough passes through light-coloured rooms with tiled floors, windows and ceiling details. Boxed and covered items are visible in some spaces. It continues past a mirror and built-in storage to kitchen cabinets, work surfaces and a sink. The handheld camera changes orientation during the recording."
+  },
+  {
+    "id": "garden-lighting",
+    "source": "video_2026-12-07_15-14-17.mp4",
+    "title": "Garden lighting at dusk",
+    "chapter": "exteriors",
+    "posterAt": 35,
+    "description": "Lawn, planting and outdoor lighting along a residential boundary.",
+    "visualDescription": "At dusk, the camera follows a grass lawn and planted boundary beside a paved courtyard. Garden lights illuminate shrubs and taller plants against a white wall. The view moves between the planting, paving and nearby residential buildings beneath a blue evening sky."
+  },
+  {
+    "id": "staircase-living-spaces",
+    "source": "video_2026-12-07_15-14-23.mp4",
+    "title": "Staircase & living spaces",
+    "chapter": "interiors",
+    "posterAt": 3.5,
+    "description": "Tiled stairs, a glazed balustrade and adjoining interior spaces.",
+    "visualDescription": "The camera follows tiled stairs beside a metal-and-glass balustrade. It moves into adjoining rooms with pale walls, tiled floors, recessed lighting, windows and wall-mounted air conditioning. Covered furniture and boxes remain visible. The film ends with further views of the room and its fittings."
+  },
+  {
+    "id": "evening-walkthrough",
+    "source": "video_2026-12-07_15-15-11.mp4",
+    "title": "An evening walkthrough",
+    "chapter": "exteriors",
+    "posterAt": 22,
+    "description": "From the entrance gate to the illuminated facade and landscaped courtyard.",
+    "visualDescription": "The film begins at a dark metal entrance gate and moves across a paved courtyard at dusk. Exterior lights illuminate a two-storey house, its entrance and balcony. The camera pans over the lawn, planted boundary and garden lighting before returning towards the frontage."
+  },
+  {
+    "id": "facade-paving-lawn",
+    "source": "video_2026-12-07_15-15-17.mp4",
+    "title": "Facade, paving & lawn",
+    "chapter": "exteriors",
+    "posterAt": 10,
+    "description": "A short exterior study of materials, planting and the building frontage.",
+    "visualDescription": "A short pan moves from a small lawn and white boundary wall across interlocking paving to a residential facade. Stone-textured cladding, dark-framed windows, pale walls and a glazed upper balcony are visible."
+  },
+  {
+    "id": "feature-wall-lighting",
+    "source": "video_2026-12-07_15-15-38.mp4",
+    "title": "Feature wall & lighting",
+    "chapter": "interiors",
+    "posterAt": 5,
+    "description": "Timber-toned wall panels, shelving and integrated warm lighting.",
+    "visualDescription": "A close view shows a timber-toned feature wall with a central rectangular recess outlined by warm strip lighting. Vertical wall details, open shelving and a low cabinet frame the installation. The camera holds on the joinery and illuminated edges."
+  },
+  {
+    "id": "living-room-joinery",
+    "source": "video_2026-12-07_15-15-56.mp4",
+    "title": "Living-room joinery",
+    "chapter": "interiors",
+    "posterAt": 9.5,
+    "description": "A media wall with illuminated shelves and contrasting surface finishes.",
+    "visualDescription": "The camera moves across a living-room media wall. A television is mounted against a pale patterned panel, beside lit display shelves and vertical timber-toned detailing. A low console and warm lighting continue beneath the television."
+  },
+  {
+    "id": "media-wall-in-use",
+    "source": "video_2026-12-07_15-16-02.mp4",
+    "title": "A media wall in use",
+    "chapter": "interiors",
+    "posterAt": 4,
+    "description": "A short view of an illuminated media wall within a furnished living space.",
+    "visualDescription": "A television plays within a timber-toned media wall surrounded by vertical detailing and warm lighting. A low console sits beneath it, with a coffee table in the foreground. The camera pans across the installation and neighbouring doorway. Television sound is omitted from this silent viewing copy."
+  },
+  {
+    "id": "built-in-wardrobes",
+    "source": "video_2026-12-07_15-16-11.mp4",
+    "title": "Built-in wardrobes",
+    "chapter": "interiors",
+    "posterAt": 5,
+    "description": "Full-height fitted storage, a mirror and an integrated dressing area.",
+    "visualDescription": "The camera pans across pale full-height wardrobe doors with dark handles. A mirror and recessed dressing area are integrated into the cabinetry. A small stool sits beneath the dressing surface, with lighting and vertical detailing around the niche."
+  },
+  {
+    "id": "ceiling-room-details",
+    "source": "video_2026-12-07_15-16-17.mp4",
+    "title": "Ceilings & room details",
+    "chapter": "interiors",
+    "posterAt": 4,
+    "description": "Recessed lighting, a ceiling fan and the details of a living-room feature wall.",
+    "visualDescription": "The camera tilts from a recessed ceiling with spotlights and a ceiling fan towards a living-room media wall. Vertical panels, a television, illuminated display shelves and a low console are visible, before the view returns across the room."
+  }
+]

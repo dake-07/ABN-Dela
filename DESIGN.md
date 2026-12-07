@@ -133,3 +133,24 @@ It describes related capabilities, not a mandatory sequence or a contract promis
 
 These refinements followed independent screenshot critiques. They strengthen the
 chosen lifecycle concept without adding unrelated motion or inventing proof.
+
+## Portfolio addition — 7 December 2026
+
+Company-supplied films now provide direct evidence of the work. The Portfolio
+uses one large residential walkthrough followed by two indexed collections:
+homes/exteriors and interiors/finishing. Film rows use real frame previews and
+native disclosures instead of repeating a card grid. Purple chapter labels,
+navy type and quiet rules continue the existing brand system.
+
+The original phone framing and recording lengths remain intact. The user chose
+silent viewing copies, so every film has a short summary and an expandable visual
+description. Native controls, on-demand loading, direct file links and a working
+no-JavaScript version support slow connections and different ways of browsing.
+Only one film plays at a time when JavaScript is available. Selection can be
+shared using a film-specific URL fragment. No motion starts automatically.
+
+The homepage now has one film preview linking to the collection. Main navigation
+and footer use “Portfolio”; the former Projects address redirects there. Stock
+image notices distinguish the illustrative photographs from genuine company
+footage. Titles describe visible content without inventing client names,
+locations, contract scopes or completion dates.

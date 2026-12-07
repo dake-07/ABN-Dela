@@ -10,3 +10,6 @@ Thumbs.db
 .research/
 .shots/
 .qa/
+# Source recordings stay local; prepared viewing copies are in public/media/.
+/media/
+/video_*.mp4

@@ -1,0 +1,54 @@
+---
+import { withBase } from '../utils/paths';
+import type { Film } from '../data/portfolio';
+
+interface Props {
+  film: Film;
+}
+const { film } = Astro.props;
+const size = new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(
+  film.bytes / 1_000_000,
+);
+---
+
+<figure class="film-player">
+  <div
+    class:list={[
+      'film-frame',
+      film.height > film.width && 'film-frame--portrait',
+    ]}
+  >
+    <video
+      controls
+      muted
+      playsinline
+      preload="none"
+      poster={withBase(film.poster)}
+      width={film.width}
+      height={film.height}
+      aria-label={film.title}
+      aria-describedby={`film-summary-${film.id} film-silent-${film.id}`}
+    >
+      <source src={withBase(film.src)} type="video/mp4" />
+      Your browser does not support embedded video. Open the MP4 file below.
+    </video>
+  </div>
+  <figcaption class="film-caption">
+    <div>
+      <p id={`film-summary-${film.id}`}>{film.description}</p>
+      <p class="film-note" id={`film-silent-${film.id}`}>
+        Silent film <span aria-hidden="true">·</span> {film.duration}
+      </p>
+    </div>
+    <a class="film-file-link" href={withBase(film.src)}>
+      Open video file <span aria-hidden="true">↗</span>
+      <span class="film-file-size">
+        MP4 <span aria-hidden="true">·</span> {size}&nbsp;MB
+      </span>
+    </a>
+  </figcaption>
+  <details class="film-description">
+    <summary>Read the visual description</summary>
+    <p>{film.visualDescription}</p>
+  </details>
+</figure>

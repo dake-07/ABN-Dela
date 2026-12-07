@@ -1,0 +1,128 @@
+{
+  "residential-walkthrough": {
+    "src": "/media/portfolio/residential-walkthrough.mp4",
+    "poster": "/media/portfolio/residential-walkthrough.webp",
+    "width": 848,
+    "height": 480,
+    "seconds": 208.03,
+    "duration": "3:28",
+    "bytes": 16676318
+  },
+  "build-stages-interiors": {
+    "src": "/media/portfolio/build-stages-interiors.mp4",
+    "poster": "/media/portfolio/build-stages-interiors.webp",
+    "width": 464,
+    "height": 832,
+    "seconds": 157.43,
+    "duration": "2:37",
+    "bytes": 8559084
+  },
+  "courtyard-facade": {
+    "src": "/media/portfolio/courtyard-facade.mp4",
+    "poster": "/media/portfolio/courtyard-facade.webp",
+    "width": 360,
+    "height": 640,
+    "seconds": 113.47,
+    "duration": "1:53",
+    "bytes": 17164087
+  },
+  "exterior-walkaround": {
+    "src": "/media/portfolio/exterior-walkaround.mp4",
+    "poster": "/media/portfolio/exterior-walkaround.webp",
+    "width": 480,
+    "height": 848,
+    "seconds": 84.3,
+    "duration": "1:24",
+    "bytes": 8765571
+  },
+  "rooms-storage-kitchen": {
+    "src": "/media/portfolio/rooms-storage-kitchen.mp4",
+    "poster": "/media/portfolio/rooms-storage-kitchen.webp",
+    "width": 360,
+    "height": 640,
+    "seconds": 84.4,
+    "duration": "1:24",
+    "bytes": 9171721
+  },
+  "garden-lighting": {
+    "src": "/media/portfolio/garden-lighting.mp4",
+    "poster": "/media/portfolio/garden-lighting.webp",
+    "width": 360,
+    "height": 640,
+    "seconds": 60.27,
+    "duration": "1:00",
+    "bytes": 4273182
+  },
+  "staircase-living-spaces": {
+    "src": "/media/portfolio/staircase-living-spaces.mp4",
+    "poster": "/media/portfolio/staircase-living-spaces.webp",
+    "width": 360,
+    "height": 640,
+    "seconds": 66.47,
+    "duration": "1:06",
+    "bytes": 4191782
+  },
+  "evening-walkthrough": {
+    "src": "/media/portfolio/evening-walkthrough.mp4",
+    "poster": "/media/portfolio/evening-walkthrough.webp",
+    "width": 640,
+    "height": 360,
+    "seconds": 45.1,
+    "duration": "0:45",
+    "bytes": 3409402
+  },
+  "facade-paving-lawn": {
+    "src": "/media/portfolio/facade-paving-lawn.mp4",
+    "poster": "/media/portfolio/facade-paving-lawn.webp",
+    "width": 360,
+    "height": 640,
+    "seconds": 20.1,
+    "duration": "0:20",
+    "bytes": 3171741
+  },
+  "feature-wall-lighting": {
+    "src": "/media/portfolio/feature-wall-lighting.mp4",
+    "poster": "/media/portfolio/feature-wall-lighting.webp",
+    "width": 1024,
+    "height": 576,
+    "seconds": 12.07,
+    "duration": "0:12",
+    "bytes": 1248516
+  },
+  "living-room-joinery": {
+    "src": "/media/portfolio/living-room-joinery.mp4",
+    "poster": "/media/portfolio/living-room-joinery.webp",
+    "width": 360,
+    "height": 640,
+    "seconds": 11.63,
+    "duration": "0:11",
+    "bytes": 1104413
+  },
+  "media-wall-in-use": {
+    "src": "/media/portfolio/media-wall-in-use.mp4",
+    "poster": "/media/portfolio/media-wall-in-use.webp",
+    "width": 576,
+    "height": 1024,
+    "seconds": 8.9,
+    "duration": "0:08",
+    "bytes": 1668843
+  },
+  "built-in-wardrobes": {
+    "src": "/media/portfolio/built-in-wardrobes.mp4",
+    "poster": "/media/portfolio/built-in-wardrobes.webp",
+    "width": 576,
+    "height": 1024,
+    "seconds": 10.63,
+    "duration": "0:10",
+    "bytes": 998026
+  },
+  "ceiling-room-details": {
+    "src": "/media/portfolio/ceiling-room-details.mp4",
+    "poster": "/media/portfolio/ceiling-room-details.webp",
+    "width": 356,
+    "height": 640,
+    "seconds": 9.43,
+    "duration": "0:09",
+    "bytes": 397085
+  }
+}

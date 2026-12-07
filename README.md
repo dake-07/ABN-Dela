@@ -59,7 +59,8 @@ TypeScript 5.9 matches the Astro checker's supported versions.
 | `/services/construction`        | Residential, commercial, institutional and refurbishment work                                               |
 | `/services/agriculture`         | Poultry, livestock, crops, farm management and inputs                                                       |
 | `/services/general-supplies`    | Product categories and specification-based enquiry guidance                                                 |
-| `/projects`                     | Honest coming-soon state; ready for verified records                                                        |
+| `/portfolio`                    | 14 company films, a featured walkthrough, exterior/interior collections and visual descriptions             |
+| `/projects`                     | Static redirect to Portfolio, preserving the previous URL                                                   |
 | `/contact`                      | Validated, local enquiry-file preparation and blank template download                                       |
 | `/credits`                      | Photography licences, sources and development notices                                                       |
 | `/404.html`                     | Designed not-found page                                                                                     |
@@ -69,6 +70,9 @@ TypeScript 5.9 matches the Astro checker's supported versions.
 - `src/data/company.ts`: identity, service scopes, process and values.
 - `src/data/assets.ts`: replaceable image mapping, alt text and source credits.
 - `src/data/projects.ts`: verified projects only; deliberately empty for now.
+- `src/data/portfolio-entries.json`: film titles, source mapping, chapters and visual descriptions.
+- `src/data/portfolio-media.json`: prepared file paths, dimensions, durations and sizes.
+- `public/media/portfolio/`: the 14 silent MP4 viewing copies and their real frame posters.
 - `src/styles/tokens.css`: proposed purple, teal, navy, neutral, type and spacing values.
 - `src/styles/global.css`: shared components, page compositions and responsive rules.
 - `public/fonts/`: local Archivo WOFF2 and its SIL Open Font License.
@@ -113,6 +117,39 @@ Add a suitable privacy notice when submission starts processing personal data.
 - `QA.md`: final verification results and remaining launch requirements.
 - `scripts/verify-pages.mjs`: checks generated HTML/CSS references against the
   deployment base and files in `dist/`; runs automatically before Pages uploads.
+- `scripts/qa-portfolio.mjs`: all 14 films decoded and sought in Edge, on-demand
+  loading, keyboard disclosure, shareable selection URLs, single playback,
+  responsive axe/overflow checks, the Projects redirect and no-JavaScript access.
+
+## Portfolio media
+
+The user supplied 14 recordings in the local `media/` folder as company work and
+chose silent viewing copies. The originals and the duplicate MP4 at the workspace
+root are left untouched and are not included in the publishing commit. The
+prepared videos total approximately 81 MB versus 147 MB of source recordings.
+Each copy keeps its framing and full running time, uses H.264 MP4 with its index
+at the front for seeking, and has no audio stream. All video preloads are disabled
+and playback starts only on user action. The disclosure list and native controls
+also work without JavaScript. Optional JavaScript pauses other films, pauses a
+closed entry and opens a shared film link.
+
+The collection uses visible descriptions of the footage, with a longer visual
+description for every film. Labels describe what is visible, not named project
+contracts, clients, locations, completion dates or certifications. Original mixed
+framing and any marks already present in the footage remain visible.
+
+To add or replace a film, put its original in local `media/`, edit
+`src/data/portfolio-entries.json`, then run the preparation command with an
+installed FFmpeg executable that includes libx264:
+
+```powershell
+python scripts/prepare-portfolio.py --ffmpeg 'C:/path/to/ffmpeg.exe'
+```
+
+FFmpeg is a local media-preparation tool, not a site or CI dependency. Commit the
+generated files in `public/media/portfolio/` and `src/data/portfolio-media.json`.
+The normal build uses those committed outputs. Run `node scripts/qa-portfolio.mjs`
+against the production preview, with `QA_ORIGIN` set when using a base path.
 
 QA uses installed Microsoft Edge with Playwright. Other environments can change
 the launch channel to an installed Chromium browser. No browser is downloaded by
@@ -161,7 +198,7 @@ sets them automatically.
 
 Publication retains the current **noindex** preview status and local-only enquiry
 download. GitHub Pages serves static files; sending enquiries needs a separate
-delivery service when official contact details are confirmed.
+delivery service.
 
 ## Before public launch
 
