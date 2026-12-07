@@ -2,12 +2,12 @@ import fs from 'node:fs/promises';
 await fs.mkdir('src/assets', { recursive: true });
 const photos = [
   {
-    file: 'residential.jpg',
-    id: '816198',
-    author: 'Kyla Rose Rockola',
+    file: 'construction.jpg',
+    id: '13672589',
+    author: 'Нурлан',
     source:
-      'https://www.pexels.com/photo/white-concrete-house-under-cloudy-sky-816198/',
-    alt: 'Cream-coloured residential house with a tiled roof, green lawn and palm trees',
+      'https://www.pexels.com/photo/white-and-brown-concrete-buildings-under-construction-13672589/',
+    alt: 'Reinforced concrete building frames and tower cranes at a construction site',
   },
   {
     file: 'labadi.jpg',
@@ -41,8 +41,8 @@ const photos = [
 await Promise.all(
   photos.map(async (p) => {
     const response = await fetch(
-      p.file === 'residential.jpg'
-        ? 'https://images.pexels.com/photos/816198/pexels-photo-816198.jpeg'
+      p.file === 'construction.jpg'
+        ? 'https://images.pexels.com/photos/13672589/pexels-photo-13672589.jpeg'
         : `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=1800&q=85&fm=jpg`,
     );
     if (!response.ok) throw new Error(`${p.file}: ${response.status}`);
@@ -59,12 +59,12 @@ await fs.writeFile(
     photos.map((p) => ({
       ...p,
       license:
-        p.file === 'residential.jpg' ? 'Pexels License' : 'Unsplash License',
-      ...(p.file === 'residential.jpg'
+        p.file === 'construction.jpg' ? 'Pexels License' : 'Unsplash License',
+      ...(p.file === 'construction.jpg'
         ? {
             licenseUrl: 'https://www.pexels.com/license/',
-            width: 5690,
-            height: 3793,
+            width: 6240,
+            height: 4160,
           }
         : {}),
       illustrative: true,

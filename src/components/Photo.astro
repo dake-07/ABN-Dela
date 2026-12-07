@@ -23,13 +23,13 @@ const asset = photos[photo];
   <Image
     src={asset.src}
     alt={asset.alt}
-    width={photo === 'labadi' || photo === 'residential' ? 1600 : undefined}
+    width={photo === 'labadi' || photo === 'construction' ? 1600 : undefined}
     height={
-      photo === 'residential' ? 1067 : photo === 'labadi' ? 900 : undefined
+      photo === 'construction' ? 1067 : photo === 'labadi' ? 900 : undefined
     }
     fit="cover"
     widths={
-      photo === 'residential'
+      photo === 'construction'
         ? [480, 800, 1200, 1600, 2400]
         : [480, 800, 1200, 1600]
     }

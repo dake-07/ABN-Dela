@@ -1,5 +1,17 @@
 # Verification and launch status
 
+## Construction and civil-engineering hero — 7 December 2026
+
+The current hero shows exposed concrete building frames and tower cranes, using
+a 6240 x 4160px photograph credited to Нурлан on Pexels. It replaces the previous
+residential image. The image remains labelled illustrative, with responsive WebP
+variants from 480px to 2400px and a 1600px fallback. Build/type checks pass with
+zero errors, warnings or hints, and all 535 artifact references resolve. Browser
+checks at 320, 390, 768, 1440 and 1920px confirm decoded images and no overflow;
+the 1920px/2x test selects the 2400px image. Desktop and mobile crops were
+visually reviewed and the exact photographer credit verified in the browser.
+Evidence: `.qa/construction-hero/report.json` and matching hero captures.
+
 ## Residential hero — 7 December 2026
 
 The homepage hero now uses a 5690 × 3793px residential property photograph from

@@ -2,17 +2,17 @@ import architecture from '../assets/architecture.jpg';
 import facilities from '../assets/facilities.jpg';
 import engineering from '../assets/engineering.jpg';
 import labadi from '../assets/labadi.jpg';
-import residential from '../assets/residential.jpg';
+import construction from '../assets/construction.jpg';
 
 /** Licensed illustrative stock, never evidence of company work. */
 export const photos = {
-  residential: {
-    src: residential,
-    alt: 'Cream-coloured residential house with a tiled roof, green lawn and palm trees',
-    author: 'Kyla Rose Rockola',
+  construction: {
+    src: construction,
+    alt: 'Reinforced concrete building frames and tower cranes at a construction site',
+    author: 'Нурлан',
     source:
-      'https://www.pexels.com/photo/white-concrete-house-under-cloudy-sky-816198/',
-    notice: 'Illustrative residential property.',
+      'https://www.pexels.com/photo/white-and-brown-concrete-buildings-under-construction-13672589/',
+    notice: 'Illustrative construction site.',
   },
   labadi: {
     src: labadi,
