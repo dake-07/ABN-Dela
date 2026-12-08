@@ -5,6 +5,10 @@ import Photo from '../../components/Photo.astro';
 import ClosingCTA from '../../components/ClosingCTA.astro';
 import CapabilityPath from '../../components/CapabilityPath.astro';
 import { primaryServices, supportingServices } from '../../data/company';
+const serviceOrder = ['construction', 'civil-engineering', 'facility-management'];
+const orderedServices = [...primaryServices].sort(
+  (a, b) => serviceOrder.indexOf(a.slug) - serviceOrder.indexOf(b.slug),
+);
 ---
 
 <BaseLayout
@@ -24,7 +28,7 @@ import { primaryServices, supportingServices } from '../../data/company';
   </section>
   <CapabilityPath />
   <section class="service-index container" aria-label="Core services">
-    {primaryServices.map((service, index) => (
+    {orderedServices.map((service, index) => (
       <article
         class:list={[
           'service-index-row',
