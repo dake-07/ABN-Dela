@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import residentialExterior from '../assets/projects/residential-exterior-dusk.jpeg';
+import livingDining from '../assets/projects/living-dining-interior.jpeg';
+import twinResidences from '../assets/projects/twin-residences-render.jpeg';
+import residentialConstruction from '../assets/projects/residential-construction.jpeg';
+import developmentAerial from '../assets/projects/residential-development-aerial.jpeg';
+import neighbourhoodRender from '../assets/projects/neighbourhood-render.jpeg';
+import modernExterior from '../assets/projects/modern-residential-exterior.jpeg';
+
+const photographs = [
+  {
+    image: residentialConstruction,
+    alt: 'Two-storey residential building under construction, with workers on the upper level.',
+    caption: 'Residential building under construction',
+    className: 'project-photo--lead',
+    sizes: '(min-width: 1200px) 55vw, (min-width: 701px) 58vw, 100vw',
+  },
+  {
+    image: residentialExterior,
+    alt: 'Contemporary multi-storey home with illuminated exterior at dusk.',
+    caption: 'Contemporary residential exterior at dusk',
+    className: 'project-photo--side',
+    sizes: '(min-width: 1200px) 38vw, (min-width: 701px) 38vw, 100vw',
+  },
+  {
+    image: livingDining,
+    alt: 'Open-plan living and dining room with a kitchen island and pendant lighting.',
+    caption: 'Open-plan living and dining interior',
+    className: 'project-photo--side',
+    sizes: '(min-width: 1200px) 38vw, (min-width: 701px) 38vw, 100vw',
+  },
+  {
+    image: twinResidences,
+    alt: 'Architectural visualisation of two modern residences with landscaped front gardens.',
+    caption: 'Twin residences · architectural visualisation',
+    className: 'project-photo--detail',
+    sizes: '(min-width: 1200px) 25vw, (min-width: 701px) 50vw, 100vw',
+  },
+  {
+    image: developmentAerial,
+    alt: 'Aerial architectural visualisation of a planned development of contemporary homes.',
+    caption: 'Residential development · aerial visualisation',
+    className: 'project-photo--detail',
+    sizes: '(min-width: 1200px) 25vw, (min-width: 701px) 50vw, 100vw',
+  },
+  {
+    image: neighbourhoodRender,
+    alt: 'Aerial visualisation of a residential neighbourhood arranged along tree-lined streets.',
+    caption: 'Neighbourhood plan · aerial visualisation',
+    className: 'project-photo--detail',
+    sizes: '(min-width: 1200px) 25vw, (min-width: 701px) 50vw, 100vw',
+  },
+  {
+    image: modernExterior,
+    alt: 'Modern multi-storey residence with a landscaped garden and a parked car.',
+    caption: 'Modern residential exterior',
+    className: 'project-photo--detail',
+    sizes: '(min-width: 1200px) 25vw, (min-width: 701px) 50vw, 100vw',
+  },
+];
+---
+
+<section class="container project-photography" aria-labelledby="project-photography-title">
+  <div class="project-photography-heading">
+    <div>
+      <p class="label">Project photography</p>
+      <h2 id="project-photography-title">Built, seen, and imagined.</h2>
+    </div>
+    <p>Residential work, from active construction to completed spaces and architectural visualisations.</p>
+  </div>
+  <div class="project-photo-grid">
+    {photographs.map((photograph) => (
+      <figure class={`project-photo ${photograph.className}`}>
+        <Image
+          src={photograph.image}
+          alt={photograph.alt}
+          widths={[480, 720, 960, 1280]}
+          sizes={photograph.sizes}
+          quality={82}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{photograph.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

@@ -297,6 +297,61 @@
   color: #525362;
   margin-top: 3rem;
 }
+.project-photography {
+  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+}
+.project-photography-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-bottom: 1.75rem;
+}
+.project-photography-heading .label {
+  color: var(--color-purple);
+  margin-bottom: 0.75rem;
+}
+.project-photography-heading h2 {
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  text-wrap: balance;
+}
+.project-photography-heading > p {
+  max-width: 27rem;
+  color: #525362;
+  font-size: 1rem;
+}
+.project-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  align-items: start;
+}
+.project-photo {
+  min-width: 0;
+  margin: 0;
+}
+.project-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #efefed;
+}
+.project-photo figcaption {
+  padding-top: 0.75rem;
+  color: #525362;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.project-photo--lead {
+  grid-column: span 7;
+  grid-row: span 2;
+}
+.project-photo--side {
+  grid-column: span 5;
+}
+.project-photo--detail {
+  grid-column: span 3;
+}
 @media (max-width: 1000px) {
   .portfolio-heading {
     gap: 3rem;
@@ -318,6 +373,24 @@
   }
 }
 @media (max-width: 700px) {
+  .project-photography-heading {
+    display: block;
+  }
+  .project-photography-heading > p {
+    margin-top: 1rem;
+  }
+  .project-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+  }
+  .project-photo--lead,
+  .project-photo--side {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .project-photo--detail {
+    grid-column: span 1;
+  }
   .portfolio-heading {
     grid-template-columns: 1fr;
     gap: 2rem;
