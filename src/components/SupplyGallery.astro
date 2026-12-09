@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import freezers from '../../media/general supply good/1.jpeg';
+import chestFreezer from '../../media/general supply good/2.jpeg';
+import airConditioners from '../../media/general supply good/ACs.jpeg';
+import chestFreezers from '../../media/general supply good/chestfreezers.jpeg';
+import cookers from '../../media/general supply good/Cookers.jpeg';
+import refrigerators from '../../media/general supply good/refrigerators.jpeg';
+import televisions from '../../media/general supply good/TVs.jpeg';
+import washingMachines from '../../media/general supply good/washingmachines.jpeg';
+import washingMachine from '../../media/general supply good/washingmachines1.jpeg';
+import washingMachinesDisplay from '../../media/general supply good/washingmachines2.jpeg';
+import washingMachineDetail from '../../media/general supply good/WhatsApp Image 2026-12-08 at 1.38.16 PM.jpeg';
+
+const products = [
+  { image: televisions, name: 'Televisions', alt: 'Televisions displayed in an appliance showroom' },
+  { image: airConditioners, name: 'Air conditioners', alt: 'Wall-mounted air conditioners on display' },
+  { image: refrigerators, name: 'Refrigerators', alt: 'Refrigerators displayed in a showroom' },
+  { image: chestFreezers, name: 'Chest freezers', alt: 'Chest freezers and packaged appliances in storage' },
+  { image: freezers, name: 'Freezer', alt: 'Open chest freezer showing its interior' },
+  { image: chestFreezer, name: 'Chest freezer', alt: 'Chest freezer photographed from above' },
+  { image: cookers, name: 'Cookers', alt: 'Cookers arranged for display' },
+  { image: washingMachines, name: 'Washing machines', alt: 'Washing machines in an appliance showroom' },
+  { image: washingMachine, name: 'Washing machine', alt: 'Packaged washing machine on display' },
+  { image: washingMachinesDisplay, name: 'Laundry appliances', alt: 'Washing machines displayed in a showroom' },
+  { image: washingMachineDetail, name: 'Washer-dryer', alt: 'Front-loading washer-dryer photographed in a showroom' },
+];
+---
+
+<section class="section supply-gallery" aria-labelledby="supply-gallery-heading">
+  <div class="container">
+    <div class="supply-gallery-heading">
+      <div>
+        <p class="label">General goods supply</p>
+        <h2 id="supply-gallery-heading">A look at available goods.</h2>
+      </div>
+      <p>Selected product photographs shared by ABN Dela Fortress. Confirm specifications, quantities and availability with the team.</p>
+    </div>
+    <div class="supply-gallery-grid">
+      {products.map((product) => (
+        <figure>
+          <div class="supply-gallery-image">
+            <Image
+              src={product.image}
+              alt={product.alt}
+              widths={[360, 600, 900]}
+              sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+          </div>
+          <figcaption>{product.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .supply-gallery {
+    background: #f1f0ed;
+  }
+  .supply-gallery-heading {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+  .supply-gallery-heading .label {
+    margin-bottom: 1.25rem;
+    color: var(--color-purple);
+  }
+  .supply-gallery-heading h2 {
+    max-width: 13ch;
+  }
+  .supply-gallery-heading > p {
+    max-width: 42ch;
+    margin: 0 0 0.35rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+  .supply-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .supply-gallery-grid figure {
+    min-width: 0;
+    margin: 0;
+  }
+  .supply-gallery-image {
+    display: grid;
+    height: clamp(15rem, 25vw, 22rem);
+    place-items: center;
+    overflow: hidden;
+    background: #fff;
+  }
+  .supply-gallery-image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .supply-gallery-grid figcaption {
+    padding-top: 0.9rem;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  @media (max-width: 800px) {
+    .supply-gallery-heading {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .supply-gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 1rem;
+    }
+    .supply-gallery-image {
+      height: clamp(14rem, 42vw, 21rem);
+    }
+  }
+  @media (max-width: 520px) {
+    .supply-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .supply-gallery-image {
+      height: 20rem;
+    }
+  }
+</style>

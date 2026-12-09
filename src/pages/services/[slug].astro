@@ -6,6 +6,7 @@ import Photo from '../../components/Photo.astro';
 import ClosingCTA from '../../components/ClosingCTA.astro';
 import Button from '../../components/Button.astro';
 import CapabilityPath from '../../components/CapabilityPath.astro';
+import SupplyGallery from '../../components/SupplyGallery.astro';
 import { services, type Service } from '../../data/company';
 export const getStaticPaths = (() =>
   services.map((service) => ({
@@ -179,6 +180,7 @@ const related = services.filter(
       </div>
     </section>
   )}
+  {service.slug === 'general-supplies' && <SupplyGallery />}
   <section class="section">
     <div class="container">
       <div class="section-heading">
@@ -221,6 +223,6 @@ const related = services.filter(
   </section>
   <ClosingCTA
     title={service.question}
-    description="Share the scope, location and outcome you have in mind. We’ll start from there."
+    description={`Share your ${service.name.toLowerCase()} requirements, location and desired outcome.`}
   />
 </BaseLayout>

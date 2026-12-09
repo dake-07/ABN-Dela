@@ -7,6 +7,7 @@ interface Props {
   priority?: boolean;
   class?: string;
   caption?: boolean;
+  showNotice?: boolean;
   sizes?: string;
 }
 const {
@@ -14,6 +15,7 @@ const {
   priority = false,
   class: className,
   caption = true,
+  showNotice = true,
   sizes = '(max-width: 700px) 100vw, 60vw',
 } = Astro.props;
 const asset = photos[photo];
@@ -41,7 +43,11 @@ const asset = photos[photo];
   />
   {caption && (
     <figcaption>
-      {'notice' in asset ? asset.notice : 'Illustrative photography.'}{' '}
+      {showNotice && (
+        <>
+          {'notice' in asset ? asset.notice : 'Illustrative photography.'}{' '}
+        </>
+      )}
       <a href={withBase('/credits')}>Image credits</a>
     </figcaption>
   )}

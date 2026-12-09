@@ -13,15 +13,14 @@ import { films } from '../data/portfolio';
 <BaseLayout title="Construction, engineering & property care">
   <section class="home-hero">
     <div class="hero-copy">
-      <p class="label hero-label">Ghanaian enterprise. Practical expertise.</p>
+      <p class="label hero-label">Ghanaian construction, engineering and property services</p>
       <h1>
         Built with purpose.
         <br /> Managed with care.
       </h1>
     </div>
-    <Photo photo="construction" class="hero-photo" priority />
+    <Photo photo="construction" class="hero-photo" priority showNotice={false} />
     <div class="hero-support">
-      <p class="label">Infrastructure & property services</p>
       <p class="hero-description">
         Construction, civil engineering and facility management for the places
         we live, work and depend on.
@@ -50,18 +49,13 @@ import { films } from '../data/portfolio';
   </section>
   <section class="section introduction">
     <div class="container introduction-grid">
-      <p class="label">A company with purpose</p>
       <div>
-        <h2>
-          Better places start with
-          <br /> people you can depend on.
-        </h2>
+        <h2>Construction and care for the built environment.</h2>
         <div class="introduction-detail">
           <p>
-            We are ABN Dela Fortress Ltd, a Ghanaian multi-sector company
-            bringing a practical, client-focused approach to the built
-            environment. From preparing a site to caring for a property, our
-            focus stays on the work that matters to you.
+            ABN Dela Fortress Ltd is a Ghanaian multi-sector company working in
+            construction, civil engineering, facility management, agriculture
+            and general goods supply.
           </p>
           <a class="text-link" href={withBase('/about')}>
             Get to know ABN Dela
@@ -88,7 +82,7 @@ import { films } from '../data/portfolio';
         <span aria-hidden="true">View the films ↗</span>
       </a>
       <div>
-        <p class="label">Company work / On film</p>
+        <p class="label">Company-supplied films</p>
         <h2>
           See the spaces.
           <br />
@@ -107,32 +101,27 @@ import { films } from '../data/portfolio';
   <section class="section approach-home">
     <div class="container approach-grid">
       <div>
-        <p class="label">The way we work matters</p>
-        <h2>
-          Clear commitments.
-          <br /> Considered delivery.
-        </h2>
+        <h2>Agree the scope. Check the work.</h2>
         <a class="text-link" href={withBase('/about#our-values')}>
           What we stand for
         </a>
       </div>
       <div class="promise-list">
         <article>
-          <h3>Quality in the details</h3>
+          <h3>Scope and specifications</h3>
           <p>
             Attention to the scope, specifications and day-to-day work that
             shape a dependable result.
           </p>
         </article>
         <article>
-          <h3>A client-centred approach</h3>
+          <h3>Understand your priorities</h3>
           <p>
-            Time to understand your priorities, agree the work and maintain a
-            professional relationship.
+            We discuss what matters to you and define the work before delivery.
           </p>
         </article>
         <article>
-          <h3>Responsibility throughout</h3>
+          <h3>Safety and responsibility</h3>
           <p>
             Safety, responsible resource use and respect for the people and
             places involved.
@@ -144,13 +133,10 @@ import { films } from '../data/portfolio';
   <section class="section supporting-section">
     <div class="container">
       <div class="section-heading">
-        <h2>
-          More ways
-          <br /> to support your work.
-        </h2>
+        <h2>Agriculture and general goods supply.</h2>
         <p>
-          Alongside our core property and infrastructure services, discover two
-          further areas of our business.
+          Farm production and management, alongside tools, materials and
+          everyday supplies.
         </p>
       </div>
       <div class="supporting-grid">
@@ -167,5 +153,8 @@ import { films } from '../data/portfolio';
     </div>
   </section>
   <Process />
-  <ClosingCTA />
+  <ClosingCTA
+    title="Discuss a building, site or property need."
+    description="Tell us about the work, where support is needed and the outcome you have in mind."
+  />
 </BaseLayout>

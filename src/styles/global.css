@@ -120,9 +120,9 @@ summary {
 .label {
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.055em;
+  letter-spacing: 0;
   line-height: 1.5;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .skip-link {
   position: fixed;
@@ -1217,7 +1217,7 @@ summary {
 .field select,
 .field textarea {
   background: white;
-  border: 1px solid #a4a4af;
+  border: 1px solid var(--color-muted);
   border-radius: 0;
   padding: 0.9rem;
   width: 100%;
