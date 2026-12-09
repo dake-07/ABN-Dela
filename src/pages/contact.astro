@@ -1,12 +1,11 @@
 ---
-import { withBase } from '../utils/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { company, services } from '../data/company';
 ---
 
 <BaseLayout
   title="Contact & project enquiries"
-  description="Prepare a project enquiry for ABN Dela Fortress. Outline your construction, engineering, facility management, agriculture or supply needs."
+  description="Send ABN Dela Fortress a project enquiry about construction, civil engineering, facility management, agriculture or general supplies."
 >
   <section class="page-heading container">
     <p class="label">Start a conversation</p>
@@ -56,7 +55,7 @@ import { company, services } from '../data/company';
           </div>
         </dl>
       </div>
-      <h2>A useful first brief.</h2>
+      <h2>A useful first message.</h2>
       <p>
         You don’t need to have every detail worked out. Tell us about the task,
         its location and the outcome you want.
@@ -68,28 +67,25 @@ import { company, services } from '../data/company';
         <li>Are there plans or specifications?</li>
       </ul>
       <div class="contact-notice">
-        <h3>Prepare first. Share when ready.</h3>
+        <h3>Review before you send.</h3>
         <p>
-          This form prepares an enquiry file for you. Share it with our team
-          through one of the contact channels above. Creating the file does not
-          send anything automatically.
+          Your email app will open with the details filled in. You can review
+          your message before sending it to our team.
         </p>
       </div>
     </aside>
     <div id="enquiry">
-      <h2>Prepare your enquiry.</h2>
+      <h2>Tell us about your project.</h2>
       <p class="form-intro">
-        Create a text file to keep and share with our team. Fields marked * are
-        required.
+        Complete the form to create a ready-to-send email draft. Fields marked
+        * are required.
       </p>
-      <a
-        class="text-link template-link"
-        href={withBase('/enquiry-template.txt')}
-        download
+      <form
+        id="enquiry-form"
+        action={`mailto:${company.email}`}
+        method="post"
+        enctype="text/plain"
       >
-        Download a blank enquiry template
-      </a>
-      <form id="enquiry-form" hidden>
         <div class="form-grid">
           <div class="field">
             <label for="name">Name *</label>
@@ -117,6 +113,7 @@ import { company, services } from '../data/company';
               name="email"
               type="email"
               autocomplete="email"
+              spellcheck={false}
               maxlength="254"
               required
             />
@@ -148,13 +145,13 @@ import { company, services } from '../data/company';
               name="message"
               rows="6"
               minlength="10"
-              maxlength="10000"
+              maxlength="2000"
               required
             ></textarea>
           </div>
         </div>
         <button class="button button--primary" type="submit">
-          <span>Create enquiry file</span>
+          <span>Continue to email</span>
         </button>
         <p
           id="form-status"
@@ -163,11 +160,14 @@ import { company, services } from '../data/company';
           aria-live="polite"
           tabindex="-1"
         ></p>
+        <a id="form-email-link" class="text-link form-email-link" hidden>
+          Open the email draft
+        </a>
       </form>
       <p class="enquiry-delivery">
-        Send your completed brief to{' '}
-        <a href={`mailto:${company.email}`}>{company.email}</a>. Attach the
-        downloaded file in your email app.
+        Your message is not sent by this website. If your email app does not
+        open, email{' '}
+        <a href={`mailto:${company.email}`}>{company.email}</a> directly.
       </p>
     </div>
   </section>
@@ -176,8 +176,10 @@ import { company, services } from '../data/company';
   import { company } from '../data/company';
   const form = document.querySelector<HTMLFormElement>('#enquiry-form');
   const status = document.querySelector<HTMLElement>('#form-status');
-  if (form && status) {
-    form.hidden = false;
+  const emailLink = document.querySelector<HTMLAnchorElement>(
+    '#form-email-link',
+  );
+  if (form && status && emailLink) {
     const name = form.querySelector<HTMLInputElement>('#name');
     const message = form.querySelector<HTMLTextAreaElement>('#message');
     name?.addEventListener('input', () => {
@@ -204,39 +206,34 @@ import { company, services } from '../data/company';
       event.preventDefault();
       if (!form.reportValidity()) return;
       const data = new FormData(form);
+      const contactName = String(data.get('name') ?? '').trim();
       const lines = [
-        'ABN DELA FORTRESS LTD / ENQUIRY BRIEF',
+        'Hello ABN Dela Fortress team,',
         '',
-        'Prepared locally. This enquiry has NOT been sent.',
+        `Name: ${contactName}`,
+        `Organisation: ${String(data.get('organisation') ?? '').trim() || 'Not provided'}`,
+        `Email: ${String(data.get('email') ?? '').trim()}`,
+        `Phone: ${String(data.get('phone') ?? '').trim() || 'Not provided'}`,
+        `Service of interest: ${select?.selectedOptions[0]?.textContent ?? ''}`,
         '',
-        ...['name', 'organisation', 'email', 'phone'].map(
-          (key) =>
-            `${key.charAt(0).toUpperCase() + key.slice(1)}: ${String(data.get(key) ?? '').trim() || 'Not provided'}`,
-        ),
-        `Service: ${select?.selectedOptions[0]?.textContent ?? ''}`,
-        '',
-        'Requirements:',
+        'Message:',
         String(data.get('message')).trim(),
-        '',
-        `Send your completed brief to: ${company.email}`,
       ];
       try {
-        const url = URL.createObjectURL(
-          new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
-        );
-        const download = document.createElement('a');
-        download.href = url;
-        download.download = 'ABN-Dela-enquiry.txt';
-        document.body.append(download);
-        download.click();
-        download.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const subject = `Project enquiry from ${contactName}`;
+        const mailto =
+          `mailto:${company.email}?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(lines.join('\n'))}`;
+        emailLink.href = mailto;
         status.textContent =
-          'Your enquiry file is ready. Nothing has been sent to ABN Dela Fortress.';
+          `Your email draft is ready. Open it, review your message, and press Send to contact ${company.email}.`;
+        emailLink.hidden = false;
         status.focus();
       } catch {
         status.textContent =
-          'The file could not be prepared. Please download the blank template above and fill it in.';
+          'Your email draft could not be opened. Use the direct email link below to contact our team.';
+        emailLink.href = `mailto:${company.email}`;
+        emailLink.hidden = false;
         status.focus();
       }
     });

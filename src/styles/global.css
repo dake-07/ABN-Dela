@@ -1195,9 +1195,6 @@ summary {
   font-size: 0.9375rem;
   overflow-wrap: anywhere;
 }
-.template-link {
-  margin-block: 0.75rem 2rem;
-}
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1251,6 +1248,14 @@ summary {
   margin-top: 1rem;
   font-size: 0.9375rem;
   color: var(--color-purple);
+}
+.form-email-link[hidden] {
+  display: none;
+}
+.form-email-link:not([hidden]) {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 0.75rem;
 }
 .credits-content {
   padding-top: 1rem;

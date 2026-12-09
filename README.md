@@ -96,17 +96,11 @@ address, address code and company logo. These are held centrally in
 `abndelafortresltd@gmail.com` as the exact email spelling. Instagram, Facebook and
 TikTok links are deliberately unpublished at the user's request while the owner
 confirms the profiles.
-The form **does not send a message**. It validates name, email, service and message,
-then creates an actual text download with the entered details. The confirmation
-explicitly says nothing was sent. No data is stored or transmitted. The visitor
-can share the file through the published contact channels. Without JavaScript,
-a blank enquiry template and normal navigation remain available.
-
-To enable automatic delivery, select a delivery backend/provider for the confirmed
-company recipient. Replace the local download handler with that integration. It
-must validate on the server, apply appropriate spam/rate controls, keep credentials
-server-side, handle provider errors and announce success only after acceptance.
-Add a suitable privacy notice when submission starts processing personal data.
+GitHub Pages is static, so the form prepares a pre-addressed email draft for
+`abndelafortresltd@gmail.com`; the visitor reviews the draft and presses Send in
+their email app. The site does not store or transmit form details. A direct email
+link remains available if the visitor has no email app configured. The no-JavaScript
+form uses a native `mailto:` fallback.
 
 ## QA and research
 

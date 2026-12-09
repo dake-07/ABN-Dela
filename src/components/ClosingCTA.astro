@@ -7,7 +7,7 @@ interface Props {
 }
 const {
   title = 'Tell us what needs doing.',
-  description = 'Bring your plans, priorities or a practical problem. Start by preparing a brief.',
+  description = 'Bring your plans, priorities or a practical problem. Tell us what you need.',
 } = Astro.props;
 ---
 
@@ -18,7 +18,7 @@ const {
       <p>{description}</p>
     </div>
     <Button href={withBase('/contact')} variant="light">
-      Prepare an enquiry
+      Start an enquiry
     </Button>
   </div>
 </section>

@@ -205,7 +205,7 @@ await page.goto(`${origin}/contact/?service=civil-engineering#enquiry`, {
   waitUntil: 'networkidle',
 });
 assert.equal(await page.locator('#service').inputValue(), 'civil-engineering');
-await page.getByRole('button', { name: 'Create enquiry file' }).click();
+await page.getByRole('button', { name: 'Continue to email' }).click();
 assert.equal((await page.locator('input:invalid').count()) > 0, true);
 assert.equal(await page.locator('#form-status').innerText(), '');
 await page.locator('#name').fill('QA Example');
@@ -213,20 +213,20 @@ await page.locator('#email').fill('example@example.com');
 await page
   .locator('#message')
   .fill('Please discuss drainage and site preparation for a future project.');
-const pendingDownload = page.waitForEvent('download');
-await page.getByRole('button', { name: 'Create enquiry file' }).click();
-const download = await pendingDownload;
-const file = await download.path();
-const downloaded = await fs.readFile(file, 'utf8');
-assert.match(downloaded, /has NOT been sent/);
-assert.match(downloaded, /Civil Engineering/);
-assert.match(downloaded, /QA Example/);
+await page.getByRole('button', { name: 'Continue to email' }).click();
+const draftHref = await page.locator('#form-email-link').getAttribute('href');
+assert.match(draftHref, /^mailto:abndelafortresltd@gmail\.com\?/);
+const draftUrl = new URL(draftHref);
+assert.match(draftUrl.searchParams.get('subject'), /QA Example/);
+assert.match(draftUrl.searchParams.get('body'), /Civil Engineering/);
+assert.match(draftUrl.searchParams.get('body'), /example@example\.com/);
+assert.match(draftUrl.searchParams.get('body'), /drainage and site preparation/);
 assert.match(
   await page.locator('#form-status').innerText(),
-  /Nothing has been sent/,
+  /review your message, and press Send/,
 );
 checks.push(
-  'Contact query prefills service; invalid form is blocked; valid form downloads actual brief and gives honest feedback',
+  'Contact query prefills service; invalid form is blocked; valid form creates a pre-addressed email draft with the submitted details',
 );
 assert.equal(await page.locator(':focus').getAttribute('id'), 'form-status');
 await page.locator('#form-status').scrollIntoViewIfNeeded();
@@ -264,12 +264,13 @@ const nojs = await browser.newContext({
 });
 const nojsPage = await nojs.newPage();
 await nojsPage.goto(`${origin}/contact/`);
-assert.equal(
-  await nojsPage.getByText('Download a blank enquiry template').isVisible(),
-  true,
+assert.equal(await nojsPage.locator('#enquiry-form').isVisible(), true);
+assert.match(
+  await nojsPage.locator('#enquiry-form').getAttribute('action'),
+  /^mailto:abndelafortresltd@gmail\.com$/,
 );
 assert.equal(await nojsPage.locator('.main-nav').isVisible(), true);
-checks.push('No-JavaScript fallback offers navigation and an enquiry template');
+checks.push('No-JavaScript fallback offers navigation and a pre-addressed email form');
 await nojs.close();
 const linkResults = await Promise.all(
   [...allLinks].map(async (pathname) => {
